@@ -202,7 +202,7 @@ Parámetros configurables en una tabla (el equipo los cambia sin tocar código):
 2. App: pantalla "Mi barrio" (ubicación o barrio elegido a mano), mapa, lista de alertas, obras y reportes.
 3. **Flujo de reporte completo:** tipo → ubicación con pin ajustable y dirección → foto o video (cámara o galería, comprimido y sin EXIF) → descripción (mínimo 20 caracteres) → anónimo o con datos con autorización → código de seguimiento. **Cola sin señal.**
 4. Consulta de estado por código.
-5. Cortes de agua: **carga manual en el panel** con el analizador de zonas, "por verificar" y notificaciones. El **lector automático** de la EAAB se construye y se prueba con páginas guardadas, pero **queda apagado** hasta tener autorización.
+5. Cortes de agua: **carga manual en el panel** con el analizador de zonas, "por verificar" y notificaciones. No se construye lector automático de la EAAB (decisión del 12 dic. 2026).
 6. Obras del IDU (servicio ArcGIS) + contratista y valor de SECOP, con fecha de corte visible.
 7. Seguir barrios y recibir notificaciones push (con development build).
 8. Moderación básica: panel mínimo para aprobar o descartar con motivo, ver el original y difuminar a mano.
@@ -235,7 +235,7 @@ Otras ciudades, conexión directa con entidades y mejoras según el uso real.
 
 1. **Dónde vive el código:** repositorio privado nuevo `mi-barrio` (recomendado) o una carpeta dentro de este sitio web.
 2. **Tecnología:** Expo + Supabase (región São Paulo) + `react-native-maps` + panel en React/Vite. ¿Apruebas o quieres cambiar algo?
-3. **EAAB:** ¿estás de acuerdo con no leer su página automáticamente hasta tener autorización, y con usar mientras tanto la carga manual en el panel? (Tu valoración jurídica de sus términos puede cambiar esto.)
+3. ✅ **Decidido (12 dic. 2026):** los cortes de agua de la EAAB **no se leen automáticamente**. El equipo los carga a mano en el panel.
 4. **Derechos de petición:** ¿preparo los borradores para EAAB, Enel e IDU?
 
 ---
