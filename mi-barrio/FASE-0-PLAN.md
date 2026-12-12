@@ -2,7 +2,7 @@
 
 *Fecha: 12 de diciembre de 2026 · Estado: borrador para aprobación*
 
-Este documento resume lo que encontré en la Fase 0, las decisiones que propongo y lo que necesito que apruebes antes de empezar la Fase 1. Lo marcado con ⚠️ **no lo pude verificar de primera mano** y está pendiente de comprobar.
+Este documento resume lo que encontré en la Fase 0, las decisiones que propongo y lo que necesito que apruebes antes de empezar la Fase 1. ✅ = verificado directamente en la fuente; ⚠️ = pendiente de comprobar.
 
 ---
 
@@ -16,11 +16,18 @@ Este repositorio (`grovefundacion-rgb.github.io`) es el **sitio web público** d
 
 ---
 
-## 2. Límite de esta investigación (importante)
+## 2. Resumen de la verificación de primera mano (12 dic. 2026)
 
-El entorno donde trabajo tiene la red restringida y **no pude abrir directamente** los sitios oficiales (datos.gov.co, datosabiertos.bogota.gov.co, bogota.gov.co, acueducto.com.co, enel.com.co, idu.gov.co). Lo que sigue sale de **búsquedas web**: confirma que las fuentes existen y cómo se ven, pero **no pude leer** sus `robots.txt`, sus términos de uso ni los nombres exactos de los campos de las API.
+Después de que autorizaste el acceso de red, revisé directamente los sitios. Este es el resultado:
 
-**Antes de escribir cualquier lector automático** (Fase 1) haré esa verificación de primera mano y te explicaré lo que digan los `robots.txt` y los términos. Para eso hay que permitir esos dominios en la configuración de red del entorno (te lo pido aparte).
+| Fuente | ¿Datos útiles? | robots.txt | Términos de uso | Veredicto |
+|---|---|---|---|---|
+| **IDU, servicio ArcGIS del visor de proyectos** | ✅ **687 proyectos** con polígono, contrato, etapa, avance programado y ejecutado, fechas y enlace a la ficha | Permite todo | ⚠️ El servicio no declara licencia ni restricciones | **Usable**, con la advertencia de actualización (3.1) |
+| **SECOP II (datos.gov.co, `jbjy-vk9h`)** | ✅ Contratista, valor, fechas y estado. **El cruce por número de contrato con el IDU funciona** | Permite la API (`/resource/`); pide 1 segundo entre consultas | ✅ Licencia **CC BY-SA 4.0** (atribución y compartir igual) | **Usable** |
+| **EAAB, programación de cortes** | ✅ Tabla HTML **al día** (cortes del 14 al 17 dic. 2026) con localidad, barrios, tramo, hora, duración y tipo de trabajo | No tiene robots.txt | ❌ **Prohíben expresamente** usar "scripts, robots" para copiar datos y reproducir el contenido **sin autorización previa y expresa** | **No leer automáticamente sin autorización escrita** (3.3) |
+| **Enel** | ⚠️ No revisé aún la página de consulta | Permite todo (salvo rutas de inicio de sesión) | ⚠️ Pendiente | Fase 2 |
+| **bogota.gov.co** | ✅ Notas diarias y semanales de cortes de agua y luz; tiene RSS general (`/rss.xml`) | Permite las noticias (`/mi-ciudad/…`) | ⚠️ No encontré página de términos enlazada | Probable alternativa; falta confirmar términos |
+| **Datos Abiertos Bogotá (CKAN)** | ⚠️ La conexión falló desde este entorno (error de red, no del sitio) | — | — | Reintentar |
 
 ---
 
@@ -34,38 +41,53 @@ El entorno donde trabajo tiene la red restringida y **no pude abrir directamente
 | **Mapa "Seguimiento a las obras"** en bogota.gov.co (*Así vamos*) | Estado, avance, inversión, alcance y contratista de cada obra | Mapa web (probablemente ArcGIS) | Media |
 | **Visor de proyectos del IDU** ([webidu.idu.gov.co/visor_proyectos](https://webidu.idu.gov.co/visor_proyectos/)) y **Geoportal IDU** ([geoportal-idu.hub.arcgis.com](https://geoportal-idu.hub.arcgis.com)) | Obras por localidad, avance programado vs. ejecutado, estado del contrato, fotos. Los informes del IDU citan como fuente su sistema interno **SIGIDU** | Mapa ArcGIS | Media ⚠️ |
 
-**Conclusión honesta:** encontré **datos abiertos descargables de la infraestructura**, pero **no confirmé un dataset abierto de "obras en ejecución" con avance, inversión y contratista**. Esos datos sí se ven en los mapas oficiales, que suelen funcionar sobre un servicio ArcGIS. Si ese servicio es público, se puede consultar de forma automática y legítima (es la misma información que el mapa muestra a cualquiera).
+**✅ Verificado:** el visor del IDU carga sus datos de un servicio público:
+`https://webidu.idu.gov.co/servergis1/rest/services/ProyectoGeneralIDU/ProyectosGeneralIDU/FeatureServer/0`
 
-**Escala:** según una respuesta del IDU de abril de 2026, la entidad tiene unos **38 proyectos grandes** (20 de TransMilenio y 18 viales), más las obras de conservación de la malla vial. Son pocos registros: con una sincronización diaria basta.
+- **687 proyectos** con **polígono** (el área de la obra en el mapa). Hoy hay **43 en "Construcción"**, **30 en "Conservación"** y **54 en "Estudios y Diseños"**; el resto está terminado, en fases previas o caducado.
+- **Campos:** `CONTRATO` (por ejemplo `IDU-1601-2019`), `NOMBRE`, `ETAPA`, `AVANCE_PROGRAMADO`, `AVANCE_EJECUTADO`, `VARIACION`, fechas de inicio y entrega planeadas, `FOTO1`/`FOTO2` y `URL` (ficha del proyecto en el sistema ZIPA del IDU).
+- **No trae** inversión ni contratista → se completan con **SECOP**, cruzando por número de contrato. Lo probé: `IDU-1601-2019` (Extensión Troncal Caracas) → contratista **CONSORCIO CARACAS SUR**, valor **$281.419 millones**, fin previsto en septiembre de 2029.
 
-**Plan:**
-1. Revisar los mapas oficiales e identificar el servicio ArcGIS público (capa de proyectos/obras) y sus campos ⚠️.
-2. Si existe: sincronizarlo **una vez al día** y guardar copia con la fecha de corte.
-3. Si no existe o es inestable: presentar una **solicitud de información pública** al IDU (Ley 1712 de 2014, transparencia) pidiendo el dataset en formato abierto. Como abogado, esta parte la puedes llevar tú; yo te ayudo con el borrador.
-4. En la app siempre se muestra **"Fuente: IDU · actualizado el [fecha]"**. Si la última sincronización falla, se ve **"No pudimos actualizar los datos del IDU desde [fecha]"**, nunca datos viejos presentados como actuales.
+**⚠️ Advertencia importante sobre la actualización:** solo 129 de los 687 proyectos tienen "fecha de reporte", y **la más reciente es del 28 de agosto de 2023**. Algunos porcentajes de avance parecen viejos (por ejemplo, tramos de la Av. 68 aparecen al 98 %). Puede que el avance vigente esté solo en la ficha ZIPA de cada proyecto (no la revisé aún). Por el principio de **no inventar datos**:
+1. La app mostrará **"Avance oficial: 75 % · fecha de corte: [fecha]"** y, si no hay fecha, **"Avance reportado por el IDU (sin fecha de corte)"**. Nunca lo presentará como avance de hoy.
+2. En la Fase 1 revisaré la ficha ZIPA para ver si trae avance con fecha.
+3. Recomiendo una **solicitud de información pública** al IDU (Ley 1712 de 2014) preguntando qué tan actualizada está esa capa y pidiendo el dato vigente en formato abierto. Como abogado, esta parte la puedes llevar tú; yo te ayudo con el borrador.
+
+**Sincronización:** una vez al día. Son pocos registros y caben en una sola consulta.
 
 ### 3.2 Contratos públicos: SECOP II
 
 - **Conjunto de datos:** *SECOP II: Contratos Electrónicos*, en datos.gov.co, identificador **`jbjy-vk9h`** (confirmado en materiales de Colombia Compra Eficiente).
 - **Acceso:** API pública (Socrata/SODA) sin clave obligatoria. Un *token* gratuito de aplicación sube el límite de consultas.
-- **Campos que esperamos** (⚠️ por confirmar contra la API): entidad, proveedor adjudicado, valor, fechas de inicio y fin, estado, objeto del contrato, enlace al proceso.
-- **Limitación:** SECOP **no tiene ubicación** (no hay coordenadas). Por eso lo usamos como **complemento**: el visor del IDU muestra el número de contrato de cada obra y con ese número traemos de SECOP el contratista, el valor y las fechas oficiales.
-- **Licencia:** los datos abiertos del Estado colombiano suelen publicarse con licencia Creative Commons de atribución (CC BY 4.0). ⚠️ Hay que confirmar la licencia de cada dataset. En la práctica, la app siempre cita la fuente.
+- **✅ Campos verificados** que usaremos: `referencia_del_contrato` (coincide con el `CONTRATO` del IDU), `proveedor_adjudicado`, `valor_del_contrato`, `fecha_de_inicio_del_contrato`, `fecha_de_fin_del_contrato`, `estado_contrato`, `tipo_de_contrato`, `objeto_del_contrato`, `urlproceso`. Filtramos por el NIT del IDU (`899999081`) y por `tipo_de_contrato = Obra` o interventoría.
+- **Limitación:** SECOP **no tiene coordenadas** (solo un texto opcional con la dirección de ejecución). Lo usamos como **complemento** de la capa del IDU.
+- **✅ Licencia:** **CC BY-SA 4.0**. Hay que **citar la fuente** y, si publicamos datos derivados de SECOP (por ejemplo, un CSV exportado), **compartirlos con la misma licencia**. Es compatible con una app gratuita.
+- **Cuidado con datos personales:** SECOP también trae cédulas, nombres de supervisores y datos bancarios. **Solo guardaremos los campos de arriba**, y de contratos de obra (normalmente consorcios o empresas, no personas naturales).
 
 ### 3.3 Cortes de agua: EAAB (Acueducto de Bogotá)
 
-- **Fuente oficial:** página *Programación de cortes* de la EAAB ([acueducto.com.co/.../programacion_cortes](https://www.acueducto.com.co/wps/portal/EAB2/Home/atencion-al-usuario/programacion_cortes)). Según el buscador, lista por **localidad, barrio, tramo de calles, hora de inicio, duración y motivo** (por ejemplo, "mantenimiento correctivo").
-- **Fuente secundaria:** bogota.gov.co publica cada semana notas y PDF con la programación de la EAAB (por ejemplo, la de "cortes de agua del 23 al 27 de octubre").
-- **Riesgos:**
-  - El buscador mostraba la página de la EAAB con fechas de hace varias semanas: puede que no se actualice siempre a tiempo. ⚠️ Hay que observarla unos días.
-  - El portal de la EAAB está hecho con *WebSphere Portal*, que suele cambiar de estructura y de URL. El lector necesita **validaciones estrictas y alertas**.
-  - ⚠️ No pude leer su `robots.txt` ni sus términos.
-- **Ruta recomendada en paralelo:** enviar a la EAAB un **derecho de petición** pidiendo la programación en formato abierto (CSV/JSON) o permiso expreso para leerla automáticamente. Esto nos protege legalmente y, si dicen que sí, nos da datos más fiables. (La arquitectura ya queda lista para conectar esa fuente directa.)
+- **✅ Fuente oficial verificada:** página *Programación de cortes* de la EAAB ([acueducto.com.co/.../programacion_cortes](https://www.acueducto.com.co/wps/portal/EAB2/Home/atencion-al-usuario/programacion_cortes)). Hoy está **al día** y es una tabla HTML con: **día, localidad, barrios, lugar, hora de inicio, duración y tipo de trabajo**. Ejemplo real:
+  > *Lunes 14 de diciembre de 2026 · Usaquén y Chapinero · Chicó Norte III Sector, Santa Bibiana, Rincón del Chicó · De la Carrera 11 a la Carrera 45, entre la Calle 92 a la Calle 106 · 10:00 a. m. · 24 horas · Empates redes acueducto*
+
+  Técnicamente es fácil de leer, y los tramos vienen en un formato muy regular (también aparecen "Avenida Calle", "Transversal", "Diagonal" y "Este"/"Sur").
+- **❌ Problema legal:** sus **Términos y Condiciones de uso** (numeral 12.3) dicen, entre otras cosas:
+  > *"El USUARIO se abstendrá de desarrollar, apoyar o utilizar programas, dispositivos, scripts, robots o cualquier otro medio o proceso para plagiar información, o de modo alguno copiar datos del PORTAL."*
+
+  > *"…se prohíbe su reproducción total o parcial, […] almacenamiento o acceso a través de medios […] digitales […] sin autorización previa y expresa de la EAAB - ESP."*
+
+  Los mismos términos reconocen que *"el usuario tiene derecho a visualizar el contenido publicado, conforme a los términos señalados en la Ley 1712 de 2014"*.
+- **Mi recomendación: no leer la página de la EAAB de forma automática sin autorización escrita.** Hay argumentos para discutirlo (es información pública de una empresa de servicios públicos, sujeta a la Ley 1712, y un horario de cortes difícilmente es una obra protegida por derecho de autor), pero esa valoración jurídica te corresponde a ti. No vale la pena que una app de veeduría empiece incumpliendo los términos de la entidad que vigila.
+- **Ruta propuesta:**
+  1. **Ya:** derecho de petición a la EAAB pidiendo (a) la programación en **formato abierto** (CSV/JSON o publicada en datos.gov.co) o (b) **autorización expresa** para leer la página automáticamente, citando la Ley 1712 de 2014 (datos abiertos y reutilización) y la finalidad social y gratuita.
+  2. **Mientras responden:** revisar si **bogota.gov.co** permite reutilizar sus notas semanales de cortes (también publica la programación de la EAAB). ⚠️ No encontré sus términos.
+  3. **Plan B que no depende de nadie:** el equipo de Palmar **carga los cortes a mano** en el panel (copiando y pegando la tabla). El panel usa el mismo analizador de zonas, así que son pocos minutos al día. Así la Fase 1 sale con cortes de agua reales y sin riesgo legal.
+  4. Cuando llegue la autorización o el dataset, se activa el lector automático. La arquitectura queda lista para eso.
 
 ### 3.4 Cortes de luz: Enel Colombia (para la Fase 2)
 
 - **Fuente oficial:** página *Mantenimientos programados* de Enel (enel.com.co/es/personas/mantenimientos-programados.html, según un comunicado de 2021; ⚠️ confirmar que sigue activa). Se consulta por dirección, así que es probable que funcione con una API interna. No sabemos si podemos usarla.
 - **Fuente secundaria muy útil:** bogota.gov.co publica **casi a diario** una nota "Barrios de Bogotá con cortes de luz el [fecha]", con información de Enel. Las zonas vienen escritas así: *"Bosa, de 8:00 a. m. a 5:00 p. m., entre carrera 9 y 11, calle 82 y 84, barrio El Retiro"*.
+- **✅ robots.txt de Enel:** permite todo, salvo rutas de inicio de sesión. ⚠️ Faltan sus términos de uso; los reviso al empezar la Fase 2.
 - **Igual que con la EAAB:** derecho de petición a Enel pidiendo datos abiertos o autorización.
 
 ### 3.5 Cómo convertir "de la carrera 0 a la 15 entre calle 105 sur y 109 sur" en una zona del mapa
@@ -180,8 +202,8 @@ Parámetros configurables en una tabla (el equipo los cambia sin tocar código):
 2. App: pantalla "Mi barrio" (ubicación o barrio elegido a mano), mapa, lista de alertas, obras y reportes.
 3. **Flujo de reporte completo:** tipo → ubicación con pin ajustable y dirección → foto o video (cámara o galería, comprimido y sin EXIF) → descripción (mínimo 20 caracteres) → anónimo o con datos con autorización → código de seguimiento. **Cola sin señal.**
 4. Consulta de estado por código.
-5. Lector de cortes de agua de la EAAB con validación, zonas en el mapa, "por verificar" y alertas de error al equipo (**solo después de revisar robots.txt y términos contigo**).
-6. Obras del IDU (y datos de SECOP si el cruce por número de contrato funciona).
+5. Cortes de agua: **carga manual en el panel** con el analizador de zonas, "por verificar" y notificaciones. El **lector automático** de la EAAB se construye y se prueba con páginas guardadas, pero **queda apagado** hasta tener autorización.
+6. Obras del IDU (servicio ArcGIS) + contratista y valor de SECOP, con fecha de corte visible.
 7. Seguir barrios y recibir notificaciones push (con development build).
 8. Moderación básica: panel mínimo para aprobar o descartar con motivo, ver el original y difuminar a mano.
 9. Antiabuso básico: límites por dispositivo y detección de duplicados. Integridad de la app en la *development build*.
@@ -213,7 +235,7 @@ Otras ciudades, conexión directa con entidades y mejoras según el uso real.
 
 1. **Dónde vive el código:** repositorio privado nuevo `mi-barrio` (recomendado) o una carpeta dentro de este sitio web.
 2. **Tecnología:** Expo + Supabase (región São Paulo) + `react-native-maps` + panel en React/Vite. ¿Apruebas o quieres cambiar algo?
-3. **Permitir la red** para verificar de primera mano las fuentes (EAAB, Enel, bogota.gov.co, IDU, datos abiertos, IDECA).
+3. **EAAB:** ¿estás de acuerdo con no leer su página automáticamente hasta tener autorización, y con usar mientras tanto la carga manual en el panel? (Tu valoración jurídica de sus términos puede cambiar esto.)
 4. **Derechos de petición:** ¿preparo los borradores para EAAB, Enel e IDU?
 
 ---
@@ -227,6 +249,9 @@ Otras ciudades, conexión directa con entidades y mejoras según el uso real.
 - [IDU: respuesta a petición, abril de 2026 (número de proyectos)](https://www.idu.gov.co/Archivos_Portal/2026/servicio-a-la-ciudadania/consulte-sus-requerimientos/04-abril/29-04-26/202614500579641.pdf)
 - [Colombia Compra Eficiente: datos abiertos SECOP II](https://www.colombiacompra.gov.co/archivos/app-datos-abiertos/secop-ii)
 - [Colombia Compra Eficiente: manual de datos abiertos](https://colombiacompra.gov.co/wp-content/uploads/2024/09/manual_de_datos_abiertos_actualizado.pdf)
+- [EAAB: términos y condiciones de uso](https://www.acueducto.com.co/wps/portal/EAB2/Home/transparencia_informacion_publica/terminos_condiciones_uso)
+- [IDU: servicio ArcGIS de proyectos](https://webidu.idu.gov.co/servergis1/rest/services/ProyectoGeneralIDU/ProyectosGeneralIDU/FeatureServer/0)
+- [SECOP II: metadatos del dataset jbjy-vk9h](https://www.datos.gov.co/api/views/jbjy-vk9h.json)
 - [EAAB: programación de cortes](https://www.acueducto.com.co/wps/portal/EAB2/Home/atencion-al-usuario/programacion_cortes)
 - [bogota.gov.co: cortes de agua del 23 al 27 de octubre](https://bogota.gov.co/mi-ciudad/habitat/cortes-de-agua-programados-del-23-al-27-de-octubre-en-bogota)
 - [Red+: cortes de agua del 14 al 17 de diciembre de 2026](https://redmas.com.co/colombia/novenas-de-aguinaldos-sin-agua-en-bogota-acueducto-avisa-suspension-programada-hasta-por-26-horas-para-decenas-de-barrios-20261211-0013.html)
