@@ -76,19 +76,13 @@ Después de que autorizaste el acceso de red, revisé directamente los sitios. E
   > *"…se prohíbe su reproducción total o parcial, […] almacenamiento o acceso a través de medios […] digitales […] sin autorización previa y expresa de la EAAB - ESP."*
 
   Los mismos términos reconocen que *"el usuario tiene derecho a visualizar el contenido publicado, conforme a los términos señalados en la Ley 1712 de 2014"*.
-- **Mi recomendación: no leer la página de la EAAB de forma automática sin autorización escrita.** Hay argumentos para discutirlo (es información pública de una empresa de servicios públicos, sujeta a la Ley 1712, y un horario de cortes difícilmente es una obra protegida por derecho de autor), pero esa valoración jurídica te corresponde a ti. No vale la pena que una app de veeduría empiece incumpliendo los términos de la entidad que vigila.
-- **Ruta propuesta:**
-  1. **Ya:** derecho de petición a la EAAB pidiendo (a) la programación en **formato abierto** (CSV/JSON o publicada en datos.gov.co) o (b) **autorización expresa** para leer la página automáticamente, citando la Ley 1712 de 2014 (datos abiertos y reutilización) y la finalidad social y gratuita.
-  2. **Mientras responden:** revisar si **bogota.gov.co** permite reutilizar sus notas semanales de cortes (también publica la programación de la EAAB). ⚠️ No encontré sus términos.
-  3. **Plan B que no depende de nadie:** el equipo de Palmar **carga los cortes a mano** en el panel (copiando y pegando la tabla). El panel usa el mismo analizador de zonas, así que son pocos minutos al día. Así la Fase 1 sale con cortes de agua reales y sin riesgo legal.
-  4. Cuando llegue la autorización o el dataset, se activa el lector automático. La arquitectura queda lista para eso.
+- **✅ Decidido (12 dic. 2026): se lee automáticamente.** La fundación decide asumirlo conociendo estos términos, con argumentos a favor: es información pública de una empresa de servicios públicos (Ley 1712 de 2014), un horario de cortes difícilmente es una obra protegida por derecho de autor, y el uso es gratuito y social. Medidas de buena fe: 2 lecturas al día, lector identificado, cita y enlace a la EAAB, y suspensión inmediata si la entidad lo solicita.
 
 ### 3.4 Cortes de luz: Enel Colombia (para la Fase 2)
 
 - **Fuente oficial:** página *Mantenimientos programados* de Enel (enel.com.co/es/personas/mantenimientos-programados.html, según un comunicado de 2021; ⚠️ confirmar que sigue activa). Se consulta por dirección, así que es probable que funcione con una API interna. No sabemos si podemos usarla.
 - **Fuente secundaria muy útil:** bogota.gov.co publica **casi a diario** una nota "Barrios de Bogotá con cortes de luz el [fecha]", con información de Enel. Las zonas vienen escritas así: *"Bosa, de 8:00 a. m. a 5:00 p. m., entre carrera 9 y 11, calle 82 y 84, barrio El Retiro"*.
 - **✅ robots.txt de Enel:** permite todo, salvo rutas de inicio de sesión. ⚠️ Faltan sus términos de uso; los reviso al empezar la Fase 2.
-- **Igual que con la EAAB:** derecho de petición a Enel pidiendo datos abiertos o autorización.
 
 ### 3.5 Cómo convertir "de la carrera 0 a la 15 entre calle 105 sur y 109 sur" en una zona del mapa
 
@@ -161,7 +155,7 @@ mi-barrio/
  │  · alertas · obras · reportes_publicos     · valida, limita, verifica integridad│
  │                                            · NO guarda IP ni ID del dispositivo │
  │ Tablas                                                                          │
- │  · reportes (sin datos personales)   · datos_contacto (separada, cifrada,       │
+ │  · reportes (todos anónimos)                                                    │
  │  · medios (original privado /          acceso solo con permiso especial,        │
  │    versión difuminada pública)         cada lectura queda registrada)           │
  │  · alertas_servicio · obras · fuentes_estado · suscripciones_push               │
@@ -182,7 +176,7 @@ mi-barrio/
 
 1. **Sin cuentas.** La app genera un **código de seguimiento** aleatorio y difícil de adivinar (por ejemplo `MB-7K4P-Q9XZ`). Quien lo tiene consulta el estado del reporte. No se vincula a ninguna persona.
 2. **Reporte anónimo:** se guardan solo tipo, ubicación, dirección, descripción, medios y fecha. La base de datos **no guarda IP ni identificador del dispositivo**. Las fotos se reprocesan en el teléfono antes de enviarse: eso **elimina los metadatos EXIF** (modelo del celular, GPS, hora) y las comprime.
-3. **Reporte con datos:** nombre y contacto van a una **tabla separada y cifrada**, con la autorización de tratamiento y su fecha (prueba de la autorización, exigida por la ley). Solo los ve quien tenga el rol "datos personales", y **cada consulta queda registrada**.
+3. ✅ **Decidido (12 dic. 2026): la app no recoge datos personales.** Todos los reportes son anónimos: no hay opción "con mis datos", ni nombre, ni teléfono, ni correo. Se elimina la tabla de contacto cifrada. Ojo: **una cara o una placa en una foto sí es un dato personal** (Ley 1581), por eso se mantiene el difuminado antes de publicar.
 4. **Push separado de los reportes:** el token de notificaciones vive en otra tabla y **nunca viaja en el envío de un reporte**. Ni el sistema ni el equipo pueden cruzarlos.
 5. **Tensión que debes conocer, y cómo la resuelvo:**
    - **Límites de envío vs. anonimato:** para frenar abusos hay que contar envíos por dispositivo. Propongo un **contador temporal** que guarda solo un *hash* (huella irreversible) que cambia cada día, se borra a las 24 horas y **no se guarda junto al reporte**.
@@ -200,9 +194,9 @@ Parámetros configurables en una tabla (el equipo los cambia sin tocar código):
 ### Fase 1: primera versión (estimado: 4 a 6 semanas de trabajo conjunto)
 1. Repositorio, proyecto Supabase, esquema de base de datos, reglas RLS y **pruebas de privacidad**.
 2. App: pantalla "Mi barrio" (ubicación o barrio elegido a mano), mapa, lista de alertas, obras y reportes.
-3. **Flujo de reporte completo:** tipo → ubicación con pin ajustable y dirección → foto o video (cámara o galería, comprimido y sin EXIF) → descripción (mínimo 20 caracteres) → anónimo o con datos con autorización → código de seguimiento. **Cola sin señal.**
+3. **Flujo de reporte completo:** tipo → ubicación con pin ajustable y dirección → foto o video (cámara o galería, comprimido y sin EXIF) → descripción (mínimo 20 caracteres) → código de seguimiento. Siempre anónimo. **Cola sin señal.**
 4. Consulta de estado por código.
-5. Cortes de agua: **carga manual en el panel** con el analizador de zonas, "por verificar" y notificaciones. No se construye lector automático de la EAAB (decisión del 12 dic. 2026).
+5. Cortes de agua: **lector automático de la EAAB** (6:00 y 16:00) con analizador de zonas, "por verificar", alertas de error al equipo y notificaciones. Decisión del 12 dic. 2026, tomada conociendo los términos de uso de la EAAB.
 6. Obras del IDU (servicio ArcGIS) + contratista y valor de SECOP, con fecha de corte visible.
 7. Seguir barrios y recibir notificaciones push (con development build).
 8. Moderación básica: panel mínimo para aprobar o descartar con motivo, ver el original y difuminar a mano.
@@ -225,7 +219,6 @@ Otras ciudades, conexión directa con entidades y mejoras según el uso real.
 | **Apple Developer Program** (99 USD/año) | Publicar en iOS. **Apple exonera la tarifa a organizaciones sin ánimo de lucro** reconocidas; también pide D-U-N-S | Ya |
 | **Cuenta Expo/EAS** (gratis) | Compilar la app y la development build | Inicio de Fase 1 |
 | **Cuenta Supabase** (gratis al inicio) | Backend | Inicio de Fase 1 |
-| **Derechos de petición a EAAB, Enel e IDU** | Pedir datos abiertos o autorización de lectura automática (Ley 1712 de 2014 y Ley 1755 de 2015) | Ya; te ayudo con los borradores |
 | **Revisar los textos legales** | Política de tratamiento de datos, aviso de privacidad, autorización, términos; transferencia internacional (región de Supabase); registro en el RNBD de la SIC (⚠️ revisar si aplica a la fundación por su tamaño) | Fase 1 |
 | **Correo del equipo** para alertas técnicas y contacto de privacidad | La ley exige un canal para consultas y reclamos (habeas data) | Fase 1 |
 
@@ -235,8 +228,8 @@ Otras ciudades, conexión directa con entidades y mejoras según el uso real.
 
 1. **Dónde vive el código:** repositorio privado nuevo `mi-barrio` (recomendado) o una carpeta dentro de este sitio web.
 2. **Tecnología:** Expo + Supabase (región São Paulo) + `react-native-maps` + panel en React/Vite. ¿Apruebas o quieres cambiar algo?
-3. ✅ **Decidido (12 dic. 2026):** los cortes de agua de la EAAB **no se leen automáticamente**. El equipo los carga a mano en el panel.
-4. **Derechos de petición:** ¿preparo los borradores para EAAB, Enel e IDU?
+3. ✅ **Decidido (12 dic. 2026): todo se carga automáticamente**, incluida la EAAB, con conocimiento de sus términos de uso. Medidas de buena fe: solo 2 lecturas al día, identificación honesta del lector, cita y enlace a la fuente, y se detiene si la EAAB lo pide.
+4. ✅ **Decidido:** no se envían derechos de petición por ahora.
 
 ---
 
