@@ -401,6 +401,43 @@ body{background:#F8EBD8}
 .band .charts .chart:nth-child(n){background:#fff;color:#22382A}
 .band .charts .chart:nth-child(n) .big{color:var(--terra)}
 :root{--terra:#BF5B34;--ladrillo:#94401F}
+
+/* v2.3: tonos más cálidos y con más cuerpo */
+body{background:#F1DCBD}
+.nav{background:rgba(241,220,189,.96)}
+.band{background:#E6C49B}
+.hero2,.hero3{background:#EDCFA6}
+.hero2::before,.hero3::before{background:#D98E62;opacity:.55}
+.hero2::after{background:#E3AE52;opacity:.6}
+.band.terrab{background:#B8603D;color:#FBF1E4}
+.band.terrab .k{color:#F6D58E}
+.band.terrab .lead{color:#FBF1E4}
+.event{background:#FBF4EA}
+.formcard{background:#FBF4EA}
+.chart,.tile{}
+.photo{border-color:#FBF4EA}
+
+/* v2.4: sin franjas verdes; el verde va en ondas de fondo */
+.band.verdeb{background:#F1DCBD;color:#22382A;position:relative;overflow:hidden}
+.band.verdeb .k{color:var(--terra)}
+.band.verdeb .chip{background:#fff;color:var(--cafe)}
+.band.verdeb .chip:nth-child(2n){background:var(--ocre)}
+#hacemos.verdeb{padding-bottom:150px}
+#hacemos.verdeb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%2070%20C240%2010%20480%20130%20720%2080%20S1200%2020%201440%2070%20V160%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%20110%20C300%2060%20520%20150%20780%20110%20S1220%2070%201440%20105%20V160%20H0Z%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none}
+#hacemos.verdeb::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#6E8B3D;opacity:.16;top:-160px;right:-120px}
+#programas.verdeb{background:#E6C49B;padding-top:140px}
+#programas.verdeb::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%2090%20C240%20150%20480%2030%20720%2080%20S1200%20140%201440%2090%20V0%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%2050%20C300%20100%20520%2010%20780%2050%20S1220%2090%201440%2055%20V0%20H0Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;pointer-events:none}
+#programas.verdeb::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#2F6B3B;opacity:.13;bottom:-140px;left:-120px}
+#programas .wrap,#hacemos .wrap{position:relative;z-index:1}
+footer.site{position:relative;padding-top:110px;background:#1E4D2B}
+footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:90px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%231E4D2B%22%20d%3D%22M0%2060%20C260%200%20520%20110%20760%2060%20S1210%2010%201440%2050%20V120%20H0Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;transform:scaleY(-1)}
+.stripes i:nth-child(4){background:var(--terra)}
+
+/* v2.5: ondas como cinta, sin bloques verdes */
+#hacemos.verdeb::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%2060%20C240%200%20480%20120%20720%2070%20S1200%2010%201440%2060%20V160%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%2090%20C300%2040%20520%20130%20780%2090%20S1220%2050%201440%2085%20V160%20H0Z%22/%3E%3Cpath%20fill%3D%22%23E6C49B%22%20d%3D%22M0%20120%20C320%2085%20560%20160%20820%20125%20S1240%2095%201440%20118%20V160%20H0Z%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+#programas.verdeb::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%20100%20C240%20160%20480%2040%20720%2090%20S1200%20150%201440%20100%20V0%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%2070%20C300%20120%20520%2030%20780%2070%20S1220%20110%201440%2075%20V0%20H0Z%22/%3E%3Cpath%20fill%3D%22%23E6C49B%22%20d%3D%22M0%2040%20C320%2075%20560%200%20820%2035%20S1240%2065%201440%2042%20V0%20H0Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat}
+footer.site::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23F1DCBD%22%20d%3D%22M0%200%20H1440%20V50%20C1210%2010%20980%20110%20760%2060%20S260%200%200%2060Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;transform:none}
+.band.terrab .event .k{color:var(--terra)}
 </style>
 </head>
 <body>
