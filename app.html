@@ -242,7 +242,7 @@ a.tile .more{display:inline-block;margin-top:10px;font-weight:800;font-size:13px
 
 
 /* ========== v2: paleta clara inspirada en el Instagram de Palmar ========== */
-:root{--cafe:#1E4D2B;--terra:#E9692A;--ocre:#E9AB3C;--oliva:#6E8B3D;--verde:#2F6B3B;--arena:#F4D8C3;--crema:#FAF1E4;--blanco:#FFFFFF;--durazno:#F6E2CF;--ladrillo:#B9522F}
+:root{--cafe:#1E4D2B;--terra:#BF5B34;--ocre:#E9AB3C;--oliva:#6E8B3D;--verde:#2F6B3B;--arena:#F4D8C3;--crema:#FAF1E4;--blanco:#FFFFFF;--durazno:#F6E2CF;--ladrillo:#B9522F}
 body{background:var(--crema);color:#22382A}
 h1,h2,h3{color:inherit}
 .k{color:var(--terra)}
@@ -375,7 +375,7 @@ footer.site .c a{color:var(--ocre)}
 .hero3 .pic{max-width:520px;justify-self:end;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(30,77,43,.18)}
 .hero3 .pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .hero3 .phonewrap{justify-self:center;position:relative}
-.hero3 .phonewrap .applogo.big{position:absolute;left:-46px;top:40px;width:92px;height:92px;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.18);transform:rotate(-8deg)}
+.hero3 .phonewrap .applogo.big{position:absolute;left:-96px;top:30px;width:92px;height:92px;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.18);transform:rotate(-8deg)}
 .hero3 .applogo.inline{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
 .side.plain .bigmark{position:relative;z-index:1;width:120px;height:120px;border-radius:30px;margin:auto 32px 32px;box-shadow:0 12px 26px rgba(0,0,0,.25);transform:rotate(-6deg)}
 .side.plain{flex-direction:column;justify-content:space-between}
@@ -383,9 +383,46 @@ footer.site .c a{color:var(--ocre)}
 .nav nav a.navapp{padding:2px 12px;border-radius:999px;text-decoration:none}
 .phone.big{height:440px}
 .hero3 .phonewrap .applogo.big{z-index:4}
+
+/* v2.1: punto medio, más calidez */
+body{background:#F8EBD8}
+.nav{background:rgba(248,235,216,.95)}
+.band{background:#F1D9BD}
+.hero2,.hero3{background:#F8EBD8}
+.hero2::before,.hero3::before{background:#EFC9A6;opacity:.75}
+.hero2::after{background:#EDCF96}
+.band .chip{background:#fff}
+.band.verdeb .chip{background:var(--crema)}
+.phone .scr{background:#FFFDF8}
+.ui .card{background:#F6EEE2}
+
+/* v2.2 */
+.prog{color:#22382A}
+.band .charts .chart:nth-child(n){background:#fff;color:#22382A}
+.band .charts .chart:nth-child(n) .big{color:var(--terra)}
+:root{--terra:#BF5B34;--ladrillo:#94401F}
+
+/* identidad Platika */
+.pk-theme{--pk-slate:#2F4251;--pk-dark:#243540;--pk-terra:#C9775F;--pk-gold:#DDC689;--pk-teal:#5D8F86;--pk-white:#F4F1EA}
+.pk-theme .hero3{background:var(--pk-slate);color:var(--pk-white)}
+.pk-theme .hero3::before{background:var(--pk-teal);opacity:1}
+.pk-theme .hero3 .label{background:var(--pk-terra)!important;color:#fff;box-shadow:5px 6px 0 var(--pk-gold)}
+.pk-theme .hero3 h1 .g{color:var(--pk-gold)}
+.pk-theme .hero3 .btn{background:var(--pk-gold);color:var(--pk-dark);box-shadow:0 6px 0 #b39c5c}
+.pk-theme .phone{background:#1b2730}.pk-theme .phone::before{background:#1b2730}
+.pk-theme .k{color:var(--pk-terra)}
+.pk-theme h2{color:var(--pk-slate)}
+.pk-theme .tile.terra{background:var(--pk-terra)} .pk-theme .tile.ocre{background:var(--pk-gold);color:var(--pk-dark)} .pk-theme .tile.verde{background:var(--pk-teal)}
+.pk-theme ul.dots li::before{background:var(--pk-gold)}
+.pk-theme .formcard.verde-b{border-color:var(--pk-slate)}
+.pk-theme .side.plain{background:var(--pk-slate)}
+.pk-theme .side.plain .label{background:var(--pk-terra)!important;box-shadow:5px 6px 0 var(--pk-gold)}
+.pk-theme form .btn{background:var(--pk-slate)!important;box-shadow:0 6px 0 var(--pk-dark)}
+.pk-theme .opts input:checked+span{background:var(--pk-teal);border-color:var(--pk-teal)}
+.pk-theme .applogo{background:none}
 </style>
 </head>
-<body>
+<body class="pk-theme">
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo-verde.png" alt="">Palmar Colombia</a>
   <nav><a href="index.html">Inicio</a><a href="index.html#programas">Programas</a><a href="#porque">Por qué la app</a><a href="#lista" class="navapp">Inscríbete</a></nav>
@@ -394,19 +431,19 @@ footer.site .c a{color:var(--ocre)}
 <section class="hero3">
   <div class="wrap">
     <div>
-      <span class="applogo inline"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E9692A"/><text x="32" y="43" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="30" fill="#FAF1E4" letter-spacing="-1">PK</text><circle cx="51" cy="14" r="5" fill="#E9AB3C"/></svg></span>
+      <span class="applogo inline"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span>
       <div><span class="label" style="background:var(--verde)">Próximamente</span></div>
-      <h1 style="margin-top:22px">Platika</h1>
+      <h1 style="margin-top:22px">Plati<span class="g">ka</span></h1>
       <p class="lead">Una app gratuita para manejar tus finanzas personales y dar el paso a formalizar tu negocio, con acompañamiento real.</p>
       <a class="btn" href="#lista" style="display:inline-block;margin-top:24px;text-decoration:none">Quiero estar en la lista</a>
     </div>
-    <div class="phonewrap"><span class="applogo big"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E9692A"/><text x="32" y="43" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="30" fill="#FAF1E4" letter-spacing="-1">PK</text><circle cx="51" cy="14" r="5" fill="#E9AB3C"/></svg></span><div class="phone big"><div class="scr"><div class="ui">
-  <div class="hd"><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E9692A"/><text x="32" y="43" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="30" fill="#FAF1E4" letter-spacing="-1">PK</text><circle cx="51" cy="14" r="5" fill="#E9AB3C"/></svg></span>Platika</div>
-  <div class="card" style="background:#1E4D2B;color:#FAF1E4"><div class="lbl" style="opacity:.8">Tu plata este mes</div><div class="num">$1.250.000</div>
-    <div class="row"><span>Ingresos</span><span style="color:#E9AB3C">+ $2.100.000</span></div><div class="row"><span>Gastos</span><span>− $850.000</span></div></div>
-  <div class="card"><div class="lbl">Meta de ahorro</div><div class="row" style="margin-top:2px"><span>Arreglar el local</span><span>60 %</span></div><div class="pb"><i style="width:60%;background:#E9692A"></i></div></div>
-  <div class="card"><div class="lbl">Formaliza tu negocio</div><div class="row" style="margin-top:2px"><span>Paso 2 de 5 · Saca tu RUT</span></div><div class="pb"><i style="width:40%;background:#2F6B3B"></i></div></div>
-  <div class="card" style="background:#F6E2CF"><b>💡 Tip:</b> antes de pedir un crédito, compara la tasa efectiva anual.</div>
+    <div class="phonewrap"><span class="applogo big"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span><div class="phone big"><div class="scr"><div class="ui">
+  <div class="hd"><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span>Platika</div>
+  <div class="card" style="background:#2F4251;color:#F4F1EA"><div class="lbl" style="opacity:.8">Tu plata este mes</div><div class="num">$1.250.000</div>
+    <div class="row"><span>Ingresos</span><span style="color:#DDC689">+ $2.100.000</span></div><div class="row"><span>Gastos</span><span>− $850.000</span></div></div>
+  <div class="card"><div class="lbl">Meta de ahorro</div><div class="row" style="margin-top:2px"><span>Arreglar el local</span><span>60 %</span></div><div class="pb"><i style="width:60%;background:#C9775F"></i></div></div>
+  <div class="card"><div class="lbl">Formaliza tu negocio</div><div class="row" style="margin-top:2px"><span>Paso 2 de 5 · Saca tu RUT</span></div><div class="pb"><i style="width:40%;background:#5D8F86"></i></div></div>
+  <div class="card" style="background:#E6EFEC"><b>💡 Tip:</b> antes de pedir un crédito, compara la tasa efectiva anual.</div>
   <div class="note">Vista de ejemplo</div>
 </div></div></div></div>
   </div>
@@ -430,7 +467,7 @@ footer.site .c a{color:var(--ocre)}
 
 <section id="lista" style="padding-top:0"><div class="wrap">
   <div class="formcard verde-b">
-    <div class="side plain"><span class="deco"></span><span class="deco2"></span><div class="t"><span class="label" style="font-size:16px;background:var(--verde)">Lista de espera</span><h3 style="margin-top:16px">Accede antes que nadie</h3><p>Si quieres estar en la lista de espera y probar la app antes del lanzamiento, inscríbete.</p></div><span class="applogo bigmark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E9692A"/><text x="32" y="43" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="30" fill="#FAF1E4" letter-spacing="-1">PK</text><circle cx="51" cy="14" r="5" fill="#E9AB3C"/></svg></span></div>
+    <div class="side plain"><span class="deco"></span><span class="deco2"></span><div class="t"><span class="label" style="font-size:16px;background:var(--verde)">Lista de espera</span><h3 style="margin-top:16px">Accede antes que nadie</h3><p>Si quieres estar en la lista de espera y probar la app antes del lanzamiento, inscríbete.</p></div><span class="applogo bigmark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span></div>
     <form data-gform="1FAIpQLSfW64YvQBcqoaZ4hKguFZKERdpkNuZrjqmImFwdFjqXBzbkPw" data-ok-title="¡Estás en la lista! 📱" data-ok-text="Te avisaremos apenas la app esté disponible.">
       <div><label>Nombre</label><input type="text" name="entry.1413175145" required></div>
       <div><label>Apellido</label><input type="text" name="entry.1454446603" required></div>

@@ -242,7 +242,7 @@ a.tile .more{display:inline-block;margin-top:10px;font-weight:800;font-size:13px
 
 
 /* ========== v2: paleta clara inspirada en el Instagram de Palmar ========== */
-:root{--cafe:#1E4D2B;--terra:#E9692A;--ocre:#E9AB3C;--oliva:#6E8B3D;--verde:#2F6B3B;--arena:#F4D8C3;--crema:#FAF1E4;--blanco:#FFFFFF;--durazno:#F6E2CF;--ladrillo:#B9522F}
+:root{--cafe:#1E4D2B;--terra:#BF5B34;--ocre:#E9AB3C;--oliva:#6E8B3D;--verde:#2F6B3B;--arena:#F4D8C3;--crema:#FAF1E4;--blanco:#FFFFFF;--durazno:#F6E2CF;--ladrillo:#B9522F}
 body{background:var(--crema);color:#22382A}
 h1,h2,h3{color:inherit}
 .k{color:var(--terra)}
@@ -375,7 +375,7 @@ footer.site .c a{color:var(--ocre)}
 .hero3 .pic{max-width:520px;justify-self:end;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(30,77,43,.18)}
 .hero3 .pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .hero3 .phonewrap{justify-self:center;position:relative}
-.hero3 .phonewrap .applogo.big{position:absolute;left:-46px;top:40px;width:92px;height:92px;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.18);transform:rotate(-8deg)}
+.hero3 .phonewrap .applogo.big{position:absolute;left:-96px;top:30px;width:92px;height:92px;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.18);transform:rotate(-8deg)}
 .hero3 .applogo.inline{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
 .side.plain .bigmark{position:relative;z-index:1;width:120px;height:120px;border-radius:30px;margin:auto 32px 32px;box-shadow:0 12px 26px rgba(0,0,0,.25);transform:rotate(-6deg)}
 .side.plain{flex-direction:column;justify-content:space-between}
@@ -383,6 +383,24 @@ footer.site .c a{color:var(--ocre)}
 .nav nav a.navapp{padding:2px 12px;border-radius:999px;text-decoration:none}
 .phone.big{height:440px}
 .hero3 .phonewrap .applogo.big{z-index:4}
+
+/* v2.1: punto medio, más calidez */
+body{background:#F8EBD8}
+.nav{background:rgba(248,235,216,.95)}
+.band{background:#F1D9BD}
+.hero2,.hero3{background:#F8EBD8}
+.hero2::before,.hero3::before{background:#EFC9A6;opacity:.75}
+.hero2::after{background:#EDCF96}
+.band .chip{background:#fff}
+.band.verdeb .chip{background:var(--crema)}
+.phone .scr{background:#FFFDF8}
+.ui .card{background:#F6EEE2}
+
+/* v2.2 */
+.prog{color:#22382A}
+.band .charts .chart:nth-child(n){background:#fff;color:#22382A}
+.band .charts .chart:nth-child(n) .big{color:var(--terra)}
+:root{--terra:#BF5B34;--ladrillo:#94401F}
 </style>
 </head>
 <body>
@@ -402,7 +420,7 @@ footer.site .c a{color:var(--ocre)}
     </div>
     <div class="phonewrap"><span class="applogo big"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span><div class="phone big"><div class="scr"><div class="ui">
   <div class="hd"><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span>Mi Barrio</div>
-  <div class="map"><svg viewBox="0 0 200 92" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="92" fill="#E8EFE3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-5 30h210"/><path d="M-5 68h210"/><path d="M48 -5v102"/><path d="M128 -5v102"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-5 50h210"/><path d="M88 -5v102"/><path d="M168 -5v102"/></g><rect x="56" y="36" width="26" height="10" rx="2" fill="#CFE0C3"/><path d="M128 30h40" stroke="#E9AB3C" stroke-width="6"/><g><circle cx="148" cy="30" r="7" fill="#E9AB3C" stroke="#fff" stroke-width="2"/></g><g><circle cx="48" cy="58" r="7" fill="#E9692A" stroke="#fff" stroke-width="2"/></g><circle cx="100" cy="50" r="5" fill="#2F6B3B" stroke="#fff" stroke-width="2"/></svg></div>
+  <div class="map"><svg viewBox="0 0 200 92" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="92" fill="#E8EFE3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-5 30h210"/><path d="M-5 68h210"/><path d="M48 -5v102"/><path d="M128 -5v102"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-5 50h210"/><path d="M88 -5v102"/><path d="M168 -5v102"/></g><rect x="56" y="36" width="26" height="10" rx="2" fill="#CFE0C3"/><path d="M128 30h40" stroke="#E9AB3C" stroke-width="6"/><g><circle cx="148" cy="30" r="7" fill="#E9AB3C" stroke="#fff" stroke-width="2"/></g><g><circle cx="48" cy="58" r="7" fill="#BF5B34" stroke="#fff" stroke-width="2"/></g><circle cx="100" cy="50" r="5" fill="#2F6B3B" stroke="#fff" stroke-width="2"/></svg></div>
   <div class="card"><span class="chipx" style="background:#FBE0D0;color:#B9522F">💧 Agua</span><div class="row" style="margin-top:4px"><span>Corte programado</span></div><div style="opacity:.7;font-weight:600">Mañana · 10:00 a. m. · 24 horas</div></div>
   <div class="card"><span class="chipx" style="background:#FBEFD3;color:#8A5A0B">🚧 Obra</span><div class="row" style="margin-top:4px"><span>Andenes de tu calle</span><span>62 %</span></div><div class="pb"><i style="width:62%;background:#E9AB3C"></i></div><div style="opacity:.6;font-weight:600;margin-top:3px">Avance reportado por la entidad</div></div>
   <div class="card" style="background:#2F6B3B;color:#FAF1E4;text-align:center;font-weight:800">👀 ¿Viste algo? Cuéntalo</div>
@@ -429,13 +447,12 @@ footer.site .c a{color:var(--ocre)}
 
 <section id="avisame"><div class="wrap">
   <div class="formcard verde-b">
-    <div class="side plain"><span class="deco"></span><span class="deco2"></span><div class="t"><span class="label" style="font-size:16px;background:var(--ocre);color:var(--cafe)">Lanzamiento</span><h3 style="margin-top:16px">Estamos construyendo Mi Barrio</h3><p>Muy pronto anunciaremos el lanzamiento. Síguenos para enterarte primero.</p></div><span class="applogo bigmark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span></div>
+    <div class="side plain"><span class="deco"></span><span class="deco2"></span><div class="t"><span class="label" style="font-size:16px;background:var(--ocre);color:var(--cafe)">Lanzamiento</span><h3 style="margin-top:16px">Estamos construyendo Mi Barrio</h3><p>Muy pronto anunciaremos el lanzamiento.</p></div><span class="applogo bigmark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span></div>
     <div style="padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px">
       <h3 style="font-size:26px">¿Quieres probarla antes o tienes una idea para tu barrio?</h3>
-      <p style="font-weight:500">Escríbenos o síguenos en Instagram. Contamos cada avance del proyecto.</p>
+      <p style="font-weight:500">Escríbenos y te contamos cada avance del proyecto.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn" style="text-decoration:none;background:var(--verde);box-shadow:0 6px 0 var(--cafe)" href="mailto:grove.fundacion@gmail.com?subject=Mi%20Barrio" data-mail="grove.fundacion@gmail.com">Escríbenos</a>
-        <a class="btn" style="text-decoration:none" href="https://www.instagram.com/palmar.colombia/" target="_blank" rel="noopener">Síguenos en Instagram</a>
       </div>
     </div>
   </div>
