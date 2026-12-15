@@ -445,6 +445,20 @@ footer.site::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%
 section + section{border-top:3px solid rgba(30,77,43,.28)}
 .tree-anim{background:radial-gradient(circle at 50% 45%,#FDF6EA 0%,#F6E3C4 100%)}
 .tree-anim .arbol{left:12%;top:12.7%;width:76%;height:76%}
+
+html,body{overflow-x:clip}
+/* v2.7: menú con círculo rojo al pasar el mouse; figuras de fondo */
+.nav nav a,.nav nav a.navapp{padding:5px 12px;border-radius:999px;transition:background .15s,color .15s}
+.nav nav a:hover,.nav nav a.navapp:hover{background:#C0392B;color:#fff}
+.nav nav{gap:6px}
+section{position:relative}
+.sil{position:absolute;pointer-events:none;z-index:0;background-repeat:no-repeat;background-size:contain}
+section > .wrap{position:relative;z-index:1}
+.sil.tree{background-image:url("img/logo-verde.png");opacity:.07}
+.sil.leaf{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cg%20fill%3D%22%232F6B3B%22%3E%3Cpath%20d%3D%22M40%20160C40%2090%2090%2040%20170%2030C165%20110%20115%20160%2040%20160Z%22/%3E%3Cpath%20d%3D%22M40%20160L150%2050%22%20stroke%3D%22%23F1DCBD%22%20stroke-width%3D%224%22/%3E%3C/g%3E%3C/svg%3E");opacity:.10}
+.sil.leaves{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%3E%3Cg%20fill%3D%22%236E8B3D%22%3E%3Cpath%20d%3D%22M60%20250C50%20170%20100%20110%20190%2090C200%20180%20150%20240%2060%20250Z%22/%3E%3Cpath%20d%3D%22M150%20210C160%20150%20210%20110%20280%20110C270%20180%20220%20215%20150%20210Z%22%20fill%3D%22%23E3AE52%22/%3E%3Cpath%20d%3D%22M30%20130C40%2080%2080%2050%20140%2050C130%20105%2090%20135%2030%20130Z%22%20fill%3D%22%23BF5B34%22/%3E%3C/g%3E%3C/svg%3E");opacity:.22}
+.sil.people{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20200%22%3E%3Cg%20fill%3D%22%231E4D2B%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2260%22%20r%3D%2226%22/%3E%3Cpath%20d%3D%22M40%20200c0-60%2018-100%2040-100s40%2040%2040%20100z%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2245%22%20r%3D%2230%22/%3E%3Cpath%20d%3D%22M152%20200c0-70%2022-115%2048-115s48%2045%2048%20115z%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%2265%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M284%20200c0-55%2016-92%2036-92s36%2037%2036%2092z%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22110%22%20r%3D%2216%22/%3E%3Cpath%20d%3D%22M118%20200c0-38%2010-60%2022-60s22%2022%2022%2060z%22/%3E%3C/g%3E%3C/svg%3E");opacity:.08}
+.sil.hills{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%20200V120C80%2070%20160%2060%20240%20100S420%20160%20600%2080V200Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%20200V160C120%20120%20220%20130%20320%20150S500%20170%20600%20140V200Z%22/%3E%3C/svg%3E");background-size:100% 100%;opacity:.13}
 </style>
 </head>
 <body>
@@ -473,7 +487,7 @@ section + section{border-top:3px solid rgba(30,77,43,.28)}
   </div>
 </section>
 
-<section class="band" id="que"><div class="wrap">
+<section class="band" id="que"><span class="sil tree" style="width:300px;height:300px;right:-60px;bottom:-30px"></span><span class="sil leaves" style="width:150px;height:150px;left:-20px;top:20px;transform:rotate(-12deg)"></span><div class="wrap">
   <div class="k">Qué podrás hacer</div>
   <h2>Lo público, a la vista de todos</h2>
   <p class="lead">Cuando la gente sabe qué pasa en su calle, puede preguntar, exigir y participar. Mi Barrio junta en un mapa la información que hoy está dispersa en varias entidades.</p>
@@ -489,7 +503,7 @@ section + section{border-top:3px solid rgba(30,77,43,.28)}
   </ul>
 </div></section>
 
-<section id="avisame"><div class="wrap">
+<section id="avisame"><span class="sil leaf" style="width:220px;height:220px;right:1%;top:10px"></span><div class="wrap">
   <div class="formcard verde-b">
     <div class="side plain"><span class="deco"></span><span class="deco2"></span><div class="t"><span class="label" style="font-size:16px;background:var(--ocre);color:var(--cafe)">Lanzamiento</span><h3 style="margin-top:16px">Estamos construyendo Mi Barrio</h3><p>Muy pronto anunciaremos el lanzamiento.</p></div><span class="applogo bigmark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span></div>
     <div style="padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px">
