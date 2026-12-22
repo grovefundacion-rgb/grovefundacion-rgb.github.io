@@ -1,0 +1,37 @@
+# Arma el sitio publicado juntando las dos apps:
+#   apps/palmar-web  -> raíz del sitio (index.html, etc.)
+#   apps/platika     -> app.html (misma dirección de siempre)
+name: Publicar sitio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar el sitio
+        run: |
+          mkdir _site
+          cp -r apps/palmar-web/. _site/
+          cp -r apps/platika/. _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
