@@ -1,0 +1,10 @@
+# La página de PALMAR vive en Vercel. En Netlify solo queda este desvío,
+# para que sigan sirviendo los enlaces y el logo de los correos ya enviados.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "https://palmarcolombia.vercel.app/:splat"
+  status = 301
+  force = true
