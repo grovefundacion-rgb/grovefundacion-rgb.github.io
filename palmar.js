@@ -36,7 +36,7 @@
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); pintar();
 
   // El contenido aparece al llegar a él
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window) || document.body.classList.contains('portada')) return;
   var piezas = document.querySelectorAll('section .tile, section .chart, section .prog, section .event, section .photo, section .diagram, section .person, section .panel, section h2');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ya'); io.unobserve(e.target); } });
