@@ -14,6 +14,7 @@ section{overflow:clip}
 
 section#porque,section#programas{border-top:0}
 .hero2 .label{text-wrap:balance}
+.hero2 .wrap>*{min-width:0}
 @media (max-width:860px){.hero2 .heroapp{font-size:14px;padding:14px 18px;white-space:nowrap}}
 
 /* quiénes somos: la foto completa, con formas detrás */
@@ -138,4 +139,4 @@ a.tile{display:flex}a.tile .more{align-self:flex-start}
   .person .st{font-size:11.5px;padding-left:8px;padding-right:8px}
 }
 @media (prefers-reduced-motion:reduce){.hero3::after,.phonewrap::before,.formcard .deco{rotate:none!important}.diagram.anim .via i{scale:none;transition:none}}
-@media (max-width:340px){h2{font-size:26px}}
+@media (max-width:340px){h2{font-size:26px}.hero2 .heroapp{font-size:12.5px;padding:13px 12px}}
