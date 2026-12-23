@@ -7,31 +7,486 @@
 <meta name="description" content="Palmar Colombia: contra la desigualdad, con educación. Pensar · Actuar · Incidir. Bogotá, Colombia.">
 <meta property="og:title" content="Palmar Colombia · Contra la desigualdad, con educación">
 <meta property="og:description" content="Palmar Colombia: contra la desigualdad, con educación. Pensar · Actuar · Incidir. Bogotá, Colombia.">
-<meta name="theme-color" content="#FEC02F">
+<meta name="theme-color" content="#FAF1E4">
 <link rel="icon" type="image/png" href="data:image/png;base64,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" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="data:image/png;base64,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" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portada.css">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cafe:#4A2C17;--terra:#B4532A;--ocre:#D39A2C;--oliva:#6B7A34;--verde:#2F5D34;--arena:#E3CFAE;--crema:#F6EEDF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);font-family:Futura,"Jost",system-ui,sans-serif;color:var(--cafe);line-height:1.45}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.k{font-weight:800;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--terra)}
+h2{font-weight:900;text-transform:uppercase;font-size:clamp(30px,6vw,52px);line-height:1;letter-spacing:-1px;margin-top:8px}
+h3{font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.1}
+p.lead{font-size:18px;font-weight:500;margin-top:14px;max-width:640px}
+.label{display:inline-block;background:var(--terra);color:var(--crema);font-weight:900;text-transform:uppercase;
+       padding:6px 14px 8px;transform:rotate(-2.5deg);box-shadow:5px 6px 0 var(--ocre)}
+section{padding:64px 0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--cafe);color:var(--crema)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.brand img{width:34px;height:34px}
+.nav nav{display:flex;gap:18px;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.9}
+.nav nav a:hover{opacity:1;text-decoration:underline}
+.nav nav a.navapp{background:var(--ocre);color:var(--cafe);padding:2px 10px;border-radius:999px;opacity:1}
+.heroapp{display:inline-block;margin-top:24px;text-decoration:none;font-size:15px;box-shadow:5px 6px 0 var(--ocre)}
+@media (max-width:760px){.nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:6px}.nav nav{width:100%;overflow-x:auto;white-space:nowrap;gap:16px;font-size:14px;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav nav::-webkit-scrollbar{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;color:var(--crema);overflow:hidden;padding:0}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,44,23,.15) 0%,rgba(74,44,23,.88) 75%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:56px;width:100%}
+.hero h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,9vw,92px);line-height:.95;letter-spacing:-2px}
+.hero .label{font-size:clamp(18px,3.2vw,28px);margin-top:18px}
+.hero .lema{margin-top:22px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ocre)}
+.hero .social{display:flex;gap:12px;margin-top:22px}
+.round{width:50px;height:50px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}
+.round:hover{transform:translateY(-3px)}
+.round svg{width:24px;height:24px;stroke:var(--cafe);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tiles */
+.grid{display:grid;gap:20px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:1fr 1fr}
+@media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.tile{border-radius:18px;padding:24px;color:var(--crema);box-shadow:7px 8px 0 var(--cafe)}
+.tile .ic{width:54px;height:54px;border-radius:14px;background:rgba(246,238,223,.18);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tile .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile p{margin-top:8px;font-weight:500;font-size:15px;opacity:.95}
+.terra{background:var(--terra)} .oliva{background:var(--oliva)} .verde{background:var(--verde)} .cafe{background:var(--cafe)}
+.ocre{background:var(--ocre);color:var(--cafe)} .arena{background:var(--arena);color:var(--cafe)}
+.ocre .ic,.arena .ic{background:rgba(74,44,23,.12)}
+.band{background:var(--cafe);color:var(--crema)}
+.band .k{color:var(--ocre)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.photo{border-radius:22px;overflow:hidden;box-shadow:10px 12px 0 var(--terra)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:var(--crema);color:var(--cafe);font-weight:800;text-transform:uppercase;font-size:14px;padding:8px 14px;border-radius:999px}
+.band .chip:nth-child(2n){background:var(--ocre)} .band .chip:nth-child(3n){background:var(--arena)}
+ul.dots{list-style:none;margin-top:18px}
+ul.dots li{padding-left:26px;position:relative;margin:10px 0;font-weight:500;font-size:17px}
+ul.dots li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ocre)}
+
+/* interviews */
+.people{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:34px}
+@media (max-width:980px){.people{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.people{grid-template-columns:1fr 1fr}}
+.person{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--crema);color:var(--cafe);box-shadow:6px 7px 0 var(--ocre);position:relative;transition:transform .15s}
+a.person:hover{transform:translate(-2px,-2px)}
+.person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.person .info{padding:12px 14px 14px}
+.person .n{font-weight:900;text-transform:uppercase;font-size:16px;line-height:1.05}
+.person .o{font-weight:500;font-size:13px;margin-top:3px}
+.person .st{display:inline-block;margin-top:8px;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:var(--terra);color:var(--crema)}
+.person.soon img{filter:grayscale(.7) brightness(.85)}
+.person.soon .st{background:var(--arena);color:var(--cafe)}
+.person .pn{position:absolute;z-index:3;top:10px;left:10px;background:var(--cafe);color:var(--crema);font-weight:900;font-size:12px;letter-spacing:1px;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+
+/* forms */
+.formcard{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:26px;overflow:hidden;box-shadow:12px 14px 0 var(--cafe);background:var(--crema)}
+@media (max-width:860px){.formcard{grid-template-columns:1fr}}
+.formcard .side{position:relative;min-height:340px;color:var(--crema);display:flex;align-items:flex-start}
+.formcard .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.formcard .side::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(74,44,23,.05) 30%,rgba(74,44,23,.88) 100%)}
+.formcard .side .t{position:relative;z-index:2;padding:28px}
+.formcard .side h3{font-size:clamp(26px,4vw,38px)}
+.formcard .side p{margin-top:8px;font-weight:500}
+.formcard.terra-b{border:4px solid var(--terra)} .formcard.verde-b{border:4px solid var(--verde)} .formcard.oliva-b{border:4px solid var(--oliva)}
+form{padding:30px 28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+form .full{grid-column:1/-1}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+label{display:block;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;font:500 16px Futura,"Jost",system-ui,sans-serif;color:var(--cafe);
+  background:#fff;border:2.5px solid var(--arena);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--ocre)}
+textarea{min-height:96px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:8px 13px;border-radius:999px;border:2.5px solid var(--arena);background:#fff;cursor:pointer;transition:all .12s}
+.opts input:checked+span{background:var(--verde);border-color:var(--verde);color:var(--crema)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--terra);flex:0 0 auto}
+.btn{justify-self:start;border:0;cursor:pointer;font:900 17px Futura,"Jost",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;
+     background:var(--terra);color:var(--crema);padding:14px 26px;border-radius:12px;box-shadow:5px 6px 0 var(--cafe);transition:transform .12s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:var(--terra);font-weight:700;font-size:14px;min-height:18px}
+.ok{grid-column:1/-1;text-align:center;padding:40px 10px}
+.ok .big{font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
+.ok p{margin-top:10px;font-weight:500}
+
+/* cta cards */
+.cta{display:flex;align-items:center;gap:18px;text-decoration:none;border-radius:20px;padding:24px;color:var(--crema);box-shadow:8px 9px 0 var(--cafe);transition:transform .15s;position:relative}
+.cta:hover{transform:translate(-2px,-2px)}
+.cta .ic{flex:0 0 62px;height:62px;border-radius:16px;background:rgba(246,238,223,.18);display:flex;align-items:center;justify-content:center}
+.cta .ic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cta h3{font-size:24px}
+.cta p{font-weight:500;margin-top:4px}
+.soonb{position:absolute;top:-12px;right:16px;background:var(--ocre);color:var(--cafe);font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;transform:rotate(3deg)}
+
+footer.site{background:var(--cafe);color:var(--crema);padding:44px 0;text-align:center}
+footer.site img{width:56px;height:56px;margin:0 auto}
+footer.site .m{font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-top:12px}
+footer.site .s{font-style:italic;margin-top:4px;opacity:.9}
+footer.site .c{margin-top:16px;font-weight:500;font-size:15px}
+footer.site .c a{color:var(--ocre)}
+
+/* ---------- hero collage ---------- */
+.hero2{background:var(--cafe);color:var(--crema);padding:56px 0 64px;overflow:hidden;position:relative}
+.hero2 .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.hero2 .wrap{grid-template-columns:1fr}}
+.hero2 h1{font-weight:900;text-transform:uppercase;font-size:clamp(46px,8vw,96px);line-height:.92;letter-spacing:-2px}
+.hero2 .label{font-size:clamp(17px,2.6vw,26px);margin-top:18px}
+.hero2 .lema{margin-top:22px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ocre)}
+.hero2 .social{display:flex;gap:12px;margin-top:22px}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.collage div{border-radius:20px;overflow:hidden;box-shadow:7px 8px 0 var(--terra)}
+.collage div:first-child{grid-row:1/3;box-shadow:7px 8px 0 var(--ocre)}
+.collage img{width:100%;height:100%;object-fit:cover}
+@media (max-width:560px){.collage{grid-template-rows:150px 150px}}
+.hero2 .bigtree{position:absolute;right:-60px;bottom:-60px;width:320px;opacity:.07;pointer-events:none}
+
+/* ---------- charts ---------- */
+.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+@media (max-width:760px){.charts{grid-template-columns:1fr}}
+.chart{background:var(--crema);color:var(--cafe);border-radius:20px;padding:26px 24px 34px;position:relative;box-shadow:7px 8px 0 var(--ocre)}
+.chart h3{font-size:19px}
+.chart .big{font-weight:900;font-size:58px;line-height:1;color:var(--terra);margin-top:10px}
+.chart .big small{font-size:22px}
+.chart .sub{font-weight:500;font-size:15px;margin-top:4px}
+.bars{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.bar .lab{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:5px}
+.bar .track{height:16px;border-radius:99px;background:var(--arena);overflow:hidden}
+.bar .fill{height:100%;width:0;border-radius:99px;background:var(--terra);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.o .fill{background:var(--ocre)} .bar.v .fill{background:var(--oliva)} .bar.g .fill{background:var(--verde)}
+.src{position:absolute;right:16px;bottom:10px;font-size:11px;font-weight:500;opacity:.7}
+.donut{display:flex;align-items:center;gap:20px;margin-top:14px}
+.donut svg{width:150px;height:150px;flex:0 0 150px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:20}
+.donut .bg{stroke:var(--arena)} .donut .fg{stroke:var(--terra);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- events ---------- */
+.event{display:grid;grid-template-columns:1.2fr 1fr;border-radius:24px;overflow:hidden;text-decoration:none;background:var(--crema);color:var(--cafe);box-shadow:10px 12px 0 var(--terra);transition:transform .15s}
+.event:hover{transform:translate(-3px,-3px)}
+.event img{width:100%;height:100%;min-height:280px;object-fit:cover}
+.event .t{padding:30px}
+.event h3{font-size:clamp(26px,3.6vw,38px);margin-top:8px}
+.event p{font-weight:500;margin-top:10px}
+.event .go{display:inline-block;margin-top:16px;background:var(--terra);color:var(--crema);font-weight:900;text-transform:uppercase;padding:8px 16px;border-radius:8px}
+@media (max-width:760px){.event{grid-template-columns:1fr}}
+
+/* ---------- datos personales ---------- */
+details.datos{grid-column:1/-1;background:#fff;border:2.5px solid var(--arena);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:500}
+details.datos summary{cursor:pointer;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.5px}
+details.datos ul{margin:8px 0 0 18px} details.datos li{margin:4px 0}
+details.datos p{margin-top:8px}
+
+/* ---------- diagramas ---------- */
+.diagram{background:var(--crema);color:var(--cafe);border-radius:22px;padding:26px;margin-top:30px;box-shadow:8px 9px 0 var(--ocre)}
+.diagram h3{margin-bottom:6px}
+.diagram svg{width:100%;height:auto;display:block;margin-top:14px}
+.diagram .note{font-size:13px;font-weight:500;opacity:.8;margin-top:8px}
+.seg{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .seg{transform:scaleX(1)}
+a.tile{text-decoration:none;display:block;transition:transform .15s}
+a.tile:hover{transform:translate(-2px,-2px)}
+a.tile .more{display:inline-block;margin-top:10px;font-weight:800;font-size:13px;text-transform:uppercase;background:var(--crema);color:var(--cafe);padding:3px 10px;border-radius:4px}
+@media (max-width:760px){.chart{padding-bottom:20px}.src{position:static;display:block;margin-top:14px;text-align:right}}
+
+/* ---------- árbol animado (portada): semilla → brote → tronco → ramas → hojas ---------- */
+.tree-anim{position:relative;width:min(440px,78vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:var(--crema);
+  box-shadow:0 0 0 10px var(--ocre);overflow:hidden}
+.tree-anim .arbol{position:absolute;left:8%;top:8%;width:84%;height:84%;overflow:visible}
+.arbol .semilla{transform-box:fill-box;transform-origin:50% 100%;animation:cae 0.65s 0.1s cubic-bezier(.55,0,1,.45) both,asienta 0.6s 0.72s ease-in-out forwards}
+.arbol .tierra{transform-box:fill-box;transform-origin:50% 50%;transform:scaleX(0);animation:abre 0.5s 0.55s ease-out forwards}
+.arbol .tallo{stroke-dasharray:1 1;stroke-dashoffset:1;animation:traza 0.35s 0.675s ease-out forwards,sefunde 0.3s 1.3s ease-in forwards}
+.arbol .cot{transform-box:fill-box;transform:scale(0);animation:brota 0.3s 0.925s cubic-bezier(.34,1.56,.64,1) forwards,sefunde 0.3s 1.35s ease-in forwards}
+.arbol .c1{transform-origin:100% 40%}.arbol .c2{transform-origin:0 40%}
+.arbol .tronco{transform-origin:320px 552px;transform:scale(.035,.06);opacity:0;animation:aparece 0.15s 0.975s forwards,crece 1.45s 0.975s cubic-bezier(.4,0,.2,1) forwards}
+.arbol mask path[pathLength]{stroke-dasharray:1 1;stroke-dashoffset:1;animation:traza var(--u) var(--s) cubic-bezier(.35,.1,.3,1) forwards}
+.arbol .cabeza{transform:scale(0);animation:brota 0.35s 1.8s cubic-bezier(.34,1.56,.64,1) forwards}
+.arbol .lf{transform:scale(0) rotate(-35deg);animation:hoja 0.5s var(--d) cubic-bezier(.3,1.4,.55,1) forwards}
+.arbol .copa{transform-origin:320px 552px;animation:viento 6s 2.9s ease-in-out infinite}
+@keyframes cae{0%{transform:translateY(-30px) rotate(-40deg);opacity:0}10%{opacity:1}100%{transform:translateY(541px) rotate(15deg);opacity:1}}
+@keyframes asienta{0%{transform:translateY(541px) rotate(15deg)}20%{transform:translateY(538px) rotate(5deg)}45%{transform:translateY(545px) scale(1.1,.85)}100%{transform:translateY(552px) scale(.6,.4);opacity:0}}
+@keyframes abre{to{transform:scaleX(1)}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes sefunde{to{opacity:0}}
+@keyframes brota{to{transform:scale(1)}}
+@keyframes aparece{to{opacity:1}}
+@keyframes crece{0%{transform:scale(.035,.06)}40%{transform:scale(.16,.5)}100%{transform:scale(1,1)}}
+@keyframes hoja{to{transform:scale(1) rotate(0)}}
+@keyframes viento{0%,100%{transform:rotate(0)}50%{transform:rotate(.8deg)}}
+@media (prefers-reduced-motion:reduce){.arbol *{animation:none!important}.arbol .semilla,.arbol .brote{display:none}.arbol .tronco,.arbol .tierra{transform:none;opacity:1}.arbol mask path[pathLength]{stroke-dashoffset:0}.arbol .lf,.arbol .cabeza{transform:none}}
+
+/* ---------- cifras con fondo de color ---------- */
+.chart{box-shadow:none;color:var(--crema)}
+.charts .chart:nth-child(4n+1){background:var(--verde)}
+.charts .chart:nth-child(4n+2){background:var(--terra)}
+.charts .chart:nth-child(4n+3){background:var(--oliva)}
+.charts .chart:nth-child(4n+4){background:var(--cafe)}
+.band .charts .chart:nth-child(4n+4){background:var(--arena);color:var(--cafe)}
+.chart .big{color:var(--ocre)}
+.charts .chart:nth-child(4n+2) .big{color:var(--crema)}
+.band .charts .chart:nth-child(4n+4) .big{color:var(--terra)}
+.chart .bar .track{background:rgba(246,238,223,.22)}
+.chart .bar .fill{background:var(--ocre)} .chart .bar.o .fill{background:var(--crema)}
+.chart .bar.v .fill{background:var(--arena)} .chart .bar.g .fill{background:var(--ocre)}
+.charts .chart:nth-child(4n+2) .bar .fill{background:var(--crema)} .charts .chart:nth-child(4n+2) .bar.o .fill{background:var(--ocre)}
+.donut .bg{stroke:rgba(246,238,223,.22)} .donut .fg{stroke:var(--ocre)}
+.chart .src{opacity:.75}
+
+
+/* ========== v2: paleta clara inspirada en el Instagram de Palmar ========== */
+:root{--cafe:#1E4D2B;--terra:#BF5B34;--ocre:#E9AB3C;--oliva:#6E8B3D;--verde:#2F6B3B;--arena:#F4D8C3;--crema:#FAF1E4;--blanco:#FFFFFF;--durazno:#F6E2CF;--ladrillo:#B9522F}
+body{background:var(--crema);color:#22382A}
+h1,h2,h3{color:inherit}
+.k{color:var(--terra)}
+.label{background:var(--terra);box-shadow:5px 6px 0 var(--ocre)}
+
+/* nav clara */
+.nav{background:rgba(250,241,228,.94);color:var(--cafe);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid rgba(30,77,43,.08)}
+.nav nav a.navapp{background:var(--terra);color:#fff}
+
+/* franjas: blancas y una verde, ya no café */
+.band{background:var(--blanco);color:#22382A}
+.band .k{color:var(--terra)}
+.band.verdeb{background:var(--cafe);color:var(--crema)}
+.band.verdeb .k{color:var(--ocre)}
+.band .chip{background:var(--crema);color:var(--cafe)}
+.band .chip:nth-child(2n){background:var(--ocre);color:var(--cafe)} .band .chip:nth-child(3n){background:var(--arena)}
+
+/* sombras más suaves */
+.tile{box-shadow:0 10px 24px rgba(30,77,43,.14)}
+.cta{box-shadow:0 10px 24px rgba(30,77,43,.14)}
+.photo{box-shadow:0 14px 30px rgba(30,77,43,.16);border:6px solid #fff}
+.formcard{box-shadow:0 18px 40px rgba(30,77,43,.14)}
+.btn{box-shadow:0 6px 0 var(--ladrillo)}
+.event{box-shadow:0 14px 34px rgba(30,77,43,.14)}
+.diagram{box-shadow:0 10px 24px rgba(30,77,43,.10);background:#fff}
+.tile.ocre{color:var(--cafe)}
+
+/* portada clara con círculos como en Instagram */
+.hero2{background:var(--crema);color:var(--cafe)}
+.hero2::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--arena);opacity:.7;top:-200px;right:-160px}
+.hero2::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#F4E2BE;bottom:-170px;left:-110px;opacity:.9}
+.hero2 .wrap{position:relative;z-index:1}
+.hero2 .lema{color:var(--terra)}
+.hero2 .bigtree{display:none}
+.stripes{height:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stripes i:nth-child(1){background:var(--ladrillo)}.stripes i:nth-child(2){background:var(--ocre)}.stripes i:nth-child(3){background:var(--terra)}.stripes i:nth-child(4){background:#43512D}
+.round{background:var(--cafe)}
+.round svg{stroke:var(--crema)}
+.heroapp{box-shadow:0 6px 0 var(--ladrillo)}
+
+/* círculo del logo: borde limpio y árbol centrado */
+.tree-anim{background:#fff;box-shadow:none;border:10px solid var(--ocre);isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.tree-anim .arbol{left:14%;top:14%;width:72%;height:72%}
+
+/* cifras: una sola familia de color, tarjetas blancas */
+.charts .chart,.charts .chart:nth-child(n){background:#fff;color:#22382A;box-shadow:0 10px 24px rgba(30,77,43,.10)}
+.chart h3{color:var(--cafe)}
+.chart .big,.charts .chart:nth-child(n) .big{color:var(--terra)}
+.chart .bar .track{background:var(--durazno)}
+.chart .bar .fill,.charts .chart:nth-child(n) .bar .fill{background:var(--terra)}
+.chart .bar.o .fill,.charts .chart:nth-child(n) .bar.o .fill{background:var(--ocre)}
+.chart .bar.v .fill,.charts .chart:nth-child(n) .bar.v .fill{background:var(--verde)}
+.chart .bar.g .fill,.charts .chart:nth-child(n) .bar.g .fill{background:var(--verde)}
+.donut .bg{stroke:var(--durazno)} .donut .fg{stroke:var(--terra)}
+
+/* hero con foto (páginas internas) */
+.hero::after{background:linear-gradient(180deg,rgba(30,77,43,.10) 0%,rgba(30,77,43,.86) 78%)}
+.hero .lema{color:var(--ocre)}
+
+/* tarjetas de formulario sin foto */
+.formcard .side.plain{background:var(--cafe)}
+.formcard .side.plain::after{display:none}
+.formcard .side.plain .t{padding:32px}
+.formcard .side.plain .deco{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:rgba(250,241,228,.08)}
+.formcard .side.plain .deco2{position:absolute;left:-40px;bottom:40px;width:120px;height:120px;border-radius:50%;background:rgba(233,171,60,.25)}
+.formcard .side::after{background:linear-gradient(0deg,rgba(30,77,43,.05) 30%,rgba(30,77,43,.86) 100%)}
+
+/* pie de página verde */
+footer.site{background:var(--cafe)}
+footer.site .c a{color:var(--ocre)}
+
+/* entrevistas: tarjetas parejas */
+.people{align-items:stretch}
+.person{display:flex!important;flex-direction:column;height:100%;background:#fff;box-shadow:0 10px 24px rgba(30,77,43,.12);border-radius:18px}
+.person img{flex:none;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 18%}
+.person .info{flex:1;display:flex!important;flex-direction:column;padding:14px 14px 16px}
+.person .n{min-height:2.1em}
+.person .o{flex:1}
+.person .st{align-self:flex-start;margin-top:12px}
+
+/* programas */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+@media (max-width:980px){.progs{grid-template-columns:1fr}}
+.prog{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 30px rgba(30,77,43,.12)}
+.prog .viz{height:300px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.prog .body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.prog h3{font-size:26px;color:var(--cafe);display:flex;align-items:center;gap:10px}
+.prog p{font-weight:500;margin-top:10px;flex:1}
+.prog .tag{display:inline-block;align-self:flex-start;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--durazno);color:var(--ladrillo);margin-bottom:10px}
+.prog .go{align-self:flex-start;margin-top:18px;text-decoration:none;font-weight:900;text-transform:uppercase;font-size:15px;padding:11px 18px;border-radius:12px;color:#fff;transition:transform .12s}
+.prog .go:hover{transform:translateY(-2px)}
+
+/* mini celular */
+.phone{width:200px;height:360px;border-radius:32px;background:#16261B;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative;transform:translateY(70px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prog:hover .phone{transform:translateY(54px)}
+.phone::before{content:"";position:absolute;top:14px;left:50%;width:56px;height:14px;border-radius:10px;background:#16261B;transform:translateX(-50%);z-index:3}
+.phone .scr{width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff;position:relative;font-size:10px;line-height:1.25}
+.phone.big{width:250px;height:500px;border-radius:40px;padding:11px;transform:none}
+.phone.big .scr{border-radius:30px;font-size:12px}
+.phone.big::before{width:70px;height:18px;top:17px}
+
+/* logos de apps */
+.applogo{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.applogo svg{width:100%;height:100%;display:block}
+
+/* pantallas de ejemplo */
+.ui{padding:32px 12px 12px;height:100%;display:flex;flex-direction:column;gap:7px;color:#1d2a20}
+.ui .hd{display:flex;align-items:center;gap:7px;font-weight:900;font-size:1.25em}
+.ui .hd .applogo{width:24px;height:24px;border-radius:7px}
+.ui .card{border-radius:12px;padding:9px 10px;background:#F4F1EA}
+.ui .lbl{font-weight:700;font-size:.82em;opacity:.7;text-transform:uppercase;letter-spacing:.5px}
+.ui .num{font-weight:900;font-size:1.7em;margin-top:2px}
+.ui .row{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}
+.ui .pb{height:7px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:5px}
+.ui .pb i{display:block;height:100%;border-radius:9px}
+.ui .chipx{display:inline-block;font-weight:800;font-size:.8em;padding:2px 7px;border-radius:9px}
+.ui .map{height:92px;border-radius:12px;position:relative;overflow:hidden;background:#E8EFE3}
+.ui .note{font-size:.78em;opacity:.6;text-align:center;margin-top:auto}
+
+.nav nav a.navapp{padding:2px 12px;border-radius:999px;text-decoration:none}
+.phone.big{height:440px}
+.hero3 .phonewrap .applogo.big{z-index:4}
+
+/* v2.1: punto medio, más calidez */
+body{background:#F8EBD8}
+.nav{background:rgba(248,235,216,.95)}
+.band{background:#F1D9BD}
+.hero2,.hero3{background:#F8EBD8}
+.hero2::before,.hero3::before{background:#EFC9A6;opacity:.75}
+.hero2::after{background:#EDCF96}
+.band .chip{background:#fff}
+.band.verdeb .chip{background:var(--crema)}
+.phone .scr{background:#FFFDF8}
+.ui .card{background:#F6EEE2}
+
+/* v2.2 */
+.prog{color:#22382A}
+.band .charts .chart:nth-child(n){background:#fff;color:#22382A}
+.band .charts .chart:nth-child(n) .big{color:var(--terra)}
+:root{--terra:#BF5B34;--ladrillo:#94401F}
+.pkcirc{position:absolute;width:240px;height:240px;border-radius:50%;background:#5D8F86;top:-110px;right:-80px}
+
+/* v2.3: tonos más cálidos y con más cuerpo */
+body{background:#F1DCBD}
+.nav{background:rgba(241,220,189,.96)}
+.band{background:#E6C49B}
+.hero2,.hero3{background:#EDCFA6}
+.hero2::before,.hero3::before{background:#D98E62;opacity:.55}
+.hero2::after{background:#E3AE52;opacity:.6}
+.band.terrab{background:#B8603D;color:#FBF1E4}
+.band.terrab .k{color:#F6D58E}
+.band.terrab .lead{color:#FBF1E4}
+.event{background:#FBF4EA}
+.formcard{background:#FBF4EA}
+.chart,.tile{}
+.photo{border-color:#FBF4EA}
+
+/* v2.4: sin franjas verdes; el verde va en ondas de fondo */
+.band.verdeb{background:#F1DCBD;color:#22382A;position:relative;overflow:hidden}
+.band.verdeb .k{color:var(--terra)}
+.band.verdeb .chip{background:#fff;color:var(--cafe)}
+.band.verdeb .chip:nth-child(2n){background:var(--ocre)}
+#hacemos.verdeb{padding-bottom:150px}
+#hacemos.verdeb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%2070%20C240%2010%20480%20130%20720%2080%20S1200%2020%201440%2070%20V160%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%20110%20C300%2060%20520%20150%20780%20110%20S1220%2070%201440%20105%20V160%20H0Z%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none}
+#hacemos.verdeb::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#6E8B3D;opacity:.16;top:-160px;right:-120px}
+#programas.verdeb{background:#E6C49B;padding-top:140px}
+#programas.verdeb::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%2090%20C240%20150%20480%2030%20720%2080%20S1200%20140%201440%2090%20V0%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%2050%20C300%20100%20520%2010%20780%2050%20S1220%2090%201440%2055%20V0%20H0Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;pointer-events:none}
+#programas.verdeb::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#2F6B3B;opacity:.13;bottom:-140px;left:-120px}
+#programas .wrap,#hacemos .wrap{position:relative;z-index:1}
+footer.site{position:relative;padding-top:110px;background:#1E4D2B}
+footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:90px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%231E4D2B%22%20d%3D%22M0%2060%20C260%200%20520%20110%20760%2060%20S1210%2010%201440%2050%20V120%20H0Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;transform:scaleY(-1)}
+.stripes i:nth-child(4){background:var(--terra)}
+
+/* v2.5: ondas como cinta, sin bloques verdes */
+#hacemos.verdeb::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%2060%20C240%200%20480%20120%20720%2070%20S1200%2010%201440%2060%20V160%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%2090%20C300%2040%20520%20130%20780%2090%20S1220%2050%201440%2085%20V160%20H0Z%22/%3E%3Cpath%20fill%3D%22%23E6C49B%22%20d%3D%22M0%20120%20C320%2085%20560%20160%20820%20125%20S1240%2095%201440%20118%20V160%20H0Z%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+#programas.verdeb::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%20100%20C240%20160%20480%2040%20720%2090%20S1200%20150%201440%20100%20V0%20H0Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%2070%20C300%20120%20520%2030%20780%2070%20S1220%20110%201440%2075%20V0%20H0Z%22/%3E%3Cpath%20fill%3D%22%23E6C49B%22%20d%3D%22M0%2040%20C320%2075%20560%200%20820%2035%20S1240%2065%201440%2042%20V0%20H0Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat}
+footer.site::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23F1DCBD%22%20d%3D%22M0%200%20H1440%20V50%20C1210%2010%20980%20110%20760%2060%20S260%200%200%2060Z%22/%3E%3C/svg%3E") center top/100% 100% no-repeat;transform:none}
+.band.terrab .event .k{color:var(--terra)}
+
+/* v2.6 común: menú verde que se pone rojo, líneas entre apartados, círculo del logo */
+.nav nav a,.nav nav a.navapp{color:#1E4D2B;background:none;padding:0;border-radius:0;font-weight:700;opacity:1;text-decoration:none;transition:color .15s}
+.nav nav a:hover,.nav nav a.navapp:hover{color:#C0392B;text-decoration:none}
+section + section{border-top:3px solid rgba(30,77,43,.28)}
+.tree-anim{background:radial-gradient(circle at 50% 45%,#FDF6EA 0%,#F6E3C4 100%)}
+.tree-anim .arbol{left:12%;top:12.7%;width:76%;height:76%}
+
+/* v2.6 */
+.eoi-viz{min-height:280px;background:#1E4D2B;color:#FBF1E4;padding:30px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.eoi-viz::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#2F6B3B;right:-80px;top:-90px}
+.eoi-viz::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(233,171,60,.35);left:-50px;bottom:-60px}
+.eoi-viz span{position:relative;z-index:1;display:block}
+.eoi-viz .n{font-weight:900;font-size:72px;line-height:.9;color:#E9AB3C}
+.eoi-viz .n sup{font-size:28px}
+.eoi-viz .t1{font-weight:600;font-size:16px;margin-top:10px;letter-spacing:.5px}
+.eoi-viz .t2{font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,34px);line-height:1}
+.eoi-viz .t3{font-size:13px;font-weight:600;opacity:.85;margin-top:14px;letter-spacing:1px;text-transform:uppercase}
+
+html,body{overflow-x:clip}
+/* v2.7: menú con círculo rojo al pasar el mouse; figuras de fondo */
+.nav nav a,.nav nav a.navapp{padding:5px 12px;border-radius:999px;transition:background .15s,color .15s}
+.nav nav a:hover,.nav nav a.navapp:hover{background:#C0392B;color:#fff}
+.nav nav{gap:6px}
+section{position:relative}
+.sil{position:absolute;pointer-events:none;z-index:0;background-repeat:no-repeat;background-size:contain}
+section > .wrap{position:relative;z-index:1}
+.sil.tree{background-image:url("img/logo-verde.png");opacity:.07}
+.sil.leaf{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cg%20fill%3D%22%232F6B3B%22%3E%3Cpath%20d%3D%22M40%20160C40%2090%2090%2040%20170%2030C165%20110%20115%20160%2040%20160Z%22/%3E%3Cpath%20d%3D%22M40%20160L150%2050%22%20stroke%3D%22%23F1DCBD%22%20stroke-width%3D%224%22/%3E%3C/g%3E%3C/svg%3E");opacity:.10}
+.sil.leaves{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20300%22%3E%3Cg%20fill%3D%22%236E8B3D%22%3E%3Cpath%20d%3D%22M60%20250C50%20170%20100%20110%20190%2090C200%20180%20150%20240%2060%20250Z%22/%3E%3Cpath%20d%3D%22M150%20210C160%20150%20210%20110%20280%20110C270%20180%20220%20215%20150%20210Z%22%20fill%3D%22%23E3AE52%22/%3E%3Cpath%20d%3D%22M30%20130C40%2080%2080%2050%20140%2050C130%20105%2090%20135%2030%20130Z%22%20fill%3D%22%23BF5B34%22/%3E%3C/g%3E%3C/svg%3E");opacity:.22}
+.sil.people{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20200%22%3E%3Cg%20fill%3D%22%231E4D2B%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2260%22%20r%3D%2226%22/%3E%3Cpath%20d%3D%22M40%20200c0-60%2018-100%2040-100s40%2040%2040%20100z%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2245%22%20r%3D%2230%22/%3E%3Cpath%20d%3D%22M152%20200c0-70%2022-115%2048-115s48%2045%2048%20115z%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%2265%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M284%20200c0-55%2016-92%2036-92s36%2037%2036%2092z%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22110%22%20r%3D%2216%22/%3E%3Cpath%20d%3D%22M118%20200c0-38%2010-60%2022-60s22%2022%2022%2060z%22/%3E%3C/g%3E%3C/svg%3E");opacity:.08}
+.sil.hills{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%20200V120C80%2070%20160%2060%20240%20100S420%20160%20600%2080V200Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%20200V160C120%20120%20220%20130%20320%20150S500%20170%20600%20140V200Z%22/%3E%3C/svg%3E");background-size:100% 100%;opacity:.13}
+</style>
+<link rel="stylesheet" href="palmar.css">
+<link rel="stylesheet" href="graficas.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="portada">
-<a class="saltar" href="#quienes">Ir al contenido</a>
+<body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo-verde.png" alt="">Palmar Colombia</a>
-  <nav><a href="#quienes">Quiénes somos</a><a href="#porque">Las cifras</a><a href="#programas">Colombia Avanza</a><a href="#apps">Las apps</a><a href="#eventos">Dónde estuvimos</a><a href="#voluntario" class="navapp">Ser voluntario</a></nav>
-</div></header>
+  <nav><a href="#quienes">Quiénes somos</a><a href="#hacemos">Qué hacemos</a><a href="#porque">Por qué</a><a href="#programas" class="navapp">Programas</a><a href="#eventos">¿Dónde estuvimos?</a><a href="#voluntario">Súmate</a></nav>
+</div><div class="stripes"><i></i><i></i><i></i><i></i></div></header>
 
-<main>
-<section class="hero" id="inicio">
-  <img class="foto" src="img/barrio-pintado.jpg" alt="Barrio de casas pintadas de fucsia, turquesa y amarillo en una montaña" fetchpriority="high">
-  <div class="muro">
-    <h1>Avanzar no debería ser un privilegio</h1>
-    <p>Palmar enseña gratis a manejar la plata, conseguir trabajo y formalizar un negocio.</p>
-    <div class="botones"><a class="boton" href="#programas">Conoce los programas</a><a class="enlace" href="#voluntario">Quiero ser voluntario</a></div>
-  </div>
-  <div class="sello"><svg class="arbol" viewBox="23 36 593 593" role="img" aria-label="Logo de Palmar Colombia: una semilla que cae, brota y crece hasta ser un árbol">
+<section class="hero2" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Palmar<br>Colombia</h1>
+      <div class="label">Contra la desigualdad, con educación</div>
+      <p class="lema">Pensar · Actuar · Incidir</p>
+      <div class="social">
+      <a class="round" href="https://www.instagram.com/palmar.colombia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+      <a class="round" href="mailto:grove.fundacion@gmail.com" data-mail="grove.fundacion@gmail.com" aria-label="Correo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    </div>
+    <a class="btn heroapp" href="#programas">Conoce nuestros programas →</a>
+    </div>
+    <div class="tree-anim">
+      <svg class="arbol" viewBox="23 36 593 593" role="img" aria-label="Logo de Palmar Colombia: una semilla que cae, brota y crece hasta ser un árbol">
 <defs><mask id="ramas" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
 <path d="M250,560 L390,560 L372,470 L356,408 L284,408 L268,470Z" fill="#fff"/>
 <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M318,408 C275,372 212,352 140,352" pathLength="1" style="--s:1.225s;--u:0.625s;stroke-width:60"/><path d="M323,408 C366,372 430,352 500,352" pathLength="1" style="--s:1.25s;--u:0.625s;stroke-width:60"/><path d="M232,360 C214,330 200,308 186,280" pathLength="1" style="--s:1.575s;--u:0.35s;stroke-width:36"/><path d="M410,360 C428,330 440,308 454,280" pathLength="1" style="--s:1.6s;--u:0.35s;stroke-width:36"/><path d="M312,402 C262,345 272,292 306,266 C326,250 344,240 362,222" pathLength="1" style="--s:1.275s;--u:0.65s;stroke-width:52"/></g></mask></defs>
@@ -43,135 +498,243 @@
 <path class="cabeza" d="M327,315 L317,319 L310,327 L306,336 L306,351 L310,359 L319,367 L324,368 L325,370 L334,371 L339,370 L340,368 L347,366 L355,358 L359,349 L359,337 L356,329 L348,319 L337,315Z" fill="#085c2b" style="transform-origin:332px 369px"/>
 <g class="copa"><path class="lf" d="M427,377 L427,383 L428,384 L431,406 L435,415 L435,419 L443,433 L456,446 L465,452 L468,452 L469,454 L472,454 L479,458 L484,458 L485,460 L490,460 L495,462 L507,464 L506,439 L503,424 L501,420 L501,415 L497,410 L495,405 L484,394 L484,392 L482,392 L481,390 L468,382 L463,382 L460,380 L451,378Z" fill="#fec02f" style="--d:2.03s;transform-origin:427px 377px"/><path class="lf" d="M213,376 L202,376 L200,378 L196,377 L184,380 L179,380 L174,383 L171,383 L169,385 L168,384 L158,392 L155,393 L155,395 L143,407 L137,425 L135,427 L136,430 L133,441 L132,464 L135,463 L137,464 L146,461 L155,460 L158,458 L163,458 L165,456 L179,450 L188,441 L191,440 L194,435 L201,429 L201,426 L203,425 L207,415 L212,391 L211,389 L214,381Z" fill="#94b13a" style="--d:2.03s;transform-origin:213px 376px"/><path class="lf" d="M290,231 L285,234 L276,243 L272,253 L272,256 L270,257 L270,266 L272,267 L273,273 L276,279 L278,279 L284,274 L294,257 L294,242Z" fill="#fdbd2d" style="--d:2.075s;transform-origin:284px 274px"/><path class="lf" d="M366,267 L355,267 L349,269 L347,272 L343,273 L339,276 L332,287 L330,301 L331,302 L339,301 L351,297 L360,287 L365,275Z" fill="#febf30" style="--d:2.085s;transform-origin:349px 269px"/><path class="lf" d="M496,301 L491,300 L477,301 L466,305 L460,310 L456,316 L454,322 L452,324 L452,329 L450,333 L452,334 L456,333 L457,334 L468,334 L481,328 L487,321 L491,313 L493,312 L493,310 L495,308 L494,307 L496,305Z" fill="#95b23c" style="--d:2.11s;transform-origin:452px 334px"/><path class="lf" d="M428,228 L412,236 L404,242 L402,242 L395,250 L392,251 L385,260 L382,267 L379,281 L379,293 L383,308 L385,310 L385,314 L389,323 L394,321 L399,316 L401,316 L419,304 L426,297 L426,295 L433,283 L435,275 L435,257 L434,256 L434,249Z" fill="#ff8a16" style="--d:2.115s;transform-origin:426px 297px"/><path class="lf" d="M211,228 L204,258 L204,271 L207,284 L213,294 L213,296 L221,304 L223,304 L245,319 L247,319 L254,300 L256,291 L256,276 L253,265 L247,255 L236,244Z" fill="#0a5e2d" style="--d:2.115s;transform-origin:213px 296px"/><path class="lf" d="M143,301 L144,306 L152,319 L152,322 L159,327 L160,329 L165,332 L174,334 L184,334 L185,333 L187,334 L190,333 L190,329 L187,324 L186,319 L184,318 L184,315 L179,309 L167,302 L153,301 L152,300 L151,301 L149,300Z" fill="#96b33c" style="--d:2.14s;transform-origin:174px 334px"/><path class="lf" d="M208,142 L207,175 L210,191 L216,207 L221,214 L227,218 L236,227 L238,227 L240,229 L247,231 L252,234 L257,235 L269,241 L269,238 L271,237 L273,228 L275,225 L275,219 L277,211 L276,192 L271,180 L269,179 L265,172 L251,159 L241,155 L237,152 L230,150 L227,147 L221,146 L212,142Z" fill="#ff8b16" style="--d:2.155s;transform-origin:269px 241px"/><path class="lf" d="M325,102 L320,106 L307,121 L298,137 L295,139 L290,152 L288,161 L288,180 L294,198 L298,202 L302,209 L322,232 L331,222 L331,220 L349,200 L355,185 L357,175 L357,163 L353,145 L346,131 L343,129 L340,122Z" fill="#085d2b" style="--d:2.155s;transform-origin:322px 232px"/><path class="lf" d="M488,368 L488,370 L499,380 L507,391 L509,392 L509,394 L515,400 L517,400 L527,408 L541,414 L551,415 L552,416 L567,416 L573,414 L578,414 L588,410 L591,410 L614,398 L616,398 L591,368 L578,359 L568,354 L557,351 L552,351 L551,350 L529,351 L513,356Z" fill="#ff8719" style="--d:2.16s;transform-origin:488px 368px"/><path class="lf" d="M436,142 L433,142 L422,146 L418,146 L415,149 L411,151 L408,151 L400,156 L398,156 L395,159 L392,159 L388,163 L385,164 L380,171 L378,172 L378,174 L373,181 L371,187 L368,190 L368,195 L366,201 L366,215 L368,221 L368,228 L369,232 L371,233 L372,240 L407,225 L418,214 L420,214 L423,209 L425,208 L434,189 L434,181 L436,175Z" fill="#fec02f" style="--d:2.18s;transform-origin:368px 228px"/><path class="lf" d="M556,225 L536,224 L535,223 L534,224 L518,224 L505,227 L489,235 L478,246 L478,248 L471,260 L469,267 L467,268 L467,272 L462,291 L467,289 L499,289 L517,284 L526,279 L535,271 L535,269 L545,257 L551,243 L556,228Z" fill="#0a5e2d" style="--d:2.18s;transform-origin:462px 291px"/><path class="lf" d="M84,225 L91,247 L98,261 L101,263 L106,271 L115,279 L127,285 L142,289 L177,290 L173,268 L171,267 L168,257 L159,242 L150,234 L138,228 L122,224Z" fill="#0a5e2d" style="--d:2.18s;transform-origin:177px 290px"/><path class="lf" d="M30,301 L49,325 L51,325 L52,327 L60,333 L77,341 L84,341 L85,343 L103,343 L107,341 L113,341 L116,339 L126,337 L131,334 L142,331 L126,305 L116,297 L113,293 L101,287 L87,284 L68,285 L55,290 L52,290 L51,292 L45,292 L40,295 L39,297 L37,297Z" fill="#ffc035" style="--d:2.205s;transform-origin:142px 331px"/><path class="lf" d="M151,369 L133,359 L130,359 L117,353 L101,350 L85,350 L70,354 L54,363 L39,377 L26,394 L23,396 L24,398 L30,402 L34,403 L42,408 L60,414 L65,414 L71,416 L92,415 L106,411 L124,399 L147,372 L149,372Z" fill="#ff8b16" style="--d:2.205s;transform-origin:133px 359px"/><path class="lf" d="M609,301 L602,297 L600,297 L599,295 L594,292 L590,292 L575,286 L565,285 L564,284 L552,284 L546,286 L541,286 L535,288 L530,292 L528,292 L513,306 L504,319 L504,321 L502,322 L502,325 L500,326 L497,331 L500,333 L504,333 L507,335 L519,338 L525,341 L531,341 L536,343 L551,343 L557,341 L562,341 L576,335 L588,325 L591,324 L593,322 L593,320 L601,312 L601,309 L604,308Z" fill="#ffbe2d" style="--d:2.205s;transform-origin:500px 333px"/><path class="lf" d="M516,421 L516,425 L518,426 L519,430 L519,441 L522,443 L523,448 L529,457 L532,458 L535,462 L547,466 L548,468 L551,468 L553,470 L560,470 L561,471 L562,470 L563,471 L563,462 L561,460 L562,459 L560,456 L561,454 L556,445 L557,443 L551,435 L539,426 L538,427 L534,424 L520,422 L518,420Z" fill="#94b13b" style="--d:2.22s;transform-origin:518px 420px"/><path class="lf" d="M122,422 L113,422 L106,425 L100,426 L93,430 L85,438 L85,441 L83,442 L77,457 L76,468 L78,470 L87,469 L90,466 L101,463 L106,458 L108,458 L117,446 L117,442 L119,440 L119,437 L121,433Z" fill="#fec02f" style="--d:2.22s;transform-origin:122px 422px"/><path class="lf" d="M496,172 L489,172 L487,175 L478,176 L472,180 L469,180 L468,182 L462,184 L452,192 L453,193 L451,195 L451,197 L448,200 L445,208 L443,209 L443,214 L442,215 L442,232 L443,233 L443,241 L445,243 L450,241 L454,241 L460,237 L466,236 L476,230 L480,225 L483,224 L484,220 L491,208 L491,206 L493,205 L495,187 L496,186Z" fill="#91b039" style="--d:2.225s;transform-origin:445px 243px"/><path class="lf" d="M145,172 L145,194 L147,203 L149,204 L149,208 L153,214 L152,215 L157,220 L158,224 L164,230 L167,231 L168,233 L173,234 L177,237 L184,239 L185,241 L189,241 L191,243 L194,243 L195,236 L197,235 L197,230 L198,229 L198,214 L197,213 L197,208 L194,206 L188,192 L173,181 L163,178 L161,176 L160,177 L154,175 L151,172Z" fill="#92b139" style="--d:2.23s;transform-origin:191px 243px"/></g></g>
 <g class="semilla"><ellipse cx="320" cy="0" rx="8" ry="11" fill="#7a4a1e"/><path d="M320,-9 q4,7 0,18" stroke="#b07a40" stroke-width="2" fill="none"/></g>
-</svg></div>
-</section>
-
-<section class="quienes" id="quienes">
-  <div class="wrap dos">
-    <div>
-      <h2>Contra la desigualdad, con educación</h2>
-      <p class="grande">Palmar es una iniciativa colombiana que nació en febrero de 2026 en Bogotá para enfrentar uno de los problemas más grandes del país: la desigualdad socioeconómica.</p>
-      <p>Acompañamos a cualquier persona que necesite apoyo para manejar su dinero, conseguir trabajo o formalizar su negocio. Las brechas afectan más a las mujeres, los jóvenes, las comunidades rurales y los emprendedores.</p>
+</svg>
     </div>
-    <dl class="verbos">
-      <div><dt>Pensar</dt><dd>Estudiamos las brechas con datos para entender dónde están las barreras y a quiénes afectan más.</dd></div>
-      <div><dt>Actuar</dt><dd>Llevamos formación gratuita y práctica, con herramientas digitales y acompañamiento.</dd></div>
-      <div><dt>Incidir</dt><dd>Abrimos conversaciones con quienes transforman el sistema financiero y lo público.</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="cien" id="porque">
-  <div class="wrap dos">
-    <div>
-      <h2>De cada 100</h2>
-      <div class="elige" id="cien-elige" role="group" aria-label="Elige una cifra"><button type="button" aria-pressed="true">Pobreza</button><button type="button" aria-pressed="false">Informalidad</button><button type="button" aria-pressed="false">Crédito</button></div>
-      <div aria-live="polite"><div class="numero" id="cien-num" aria-hidden="true">28</div><p class="grande" id="cien-dice">de cada 100 personas en Colombia vivían en pobreza monetaria en 2025. Son 14,4 millones.</p></div>
-      <p class="fuente" id="cien-fuente">Fuente: DANE, Pobreza monetaria 2025.</p>
-    </div>
-    <div class="cuadros" id="cuadros" role="img"></div>
-  </div>
-</section>
+<div class="franja anim" aria-label="Palmar en cifras"><div class="wrap">
+  <a href="#porque"><b><span data-count="14.4">14,4</span> millones</b><span>de personas en pobreza monetaria en Colombia</span></a>
+  <a href="#porque"><b><span data-count="13.2">13,2</span> millones</b><span>de personas trabajan en la informalidad</span></a>
+  <a href="#recorrido"><b><span data-count="8">8</span> módulos</b><span>gratis para manejar tu dinero, trabajar y emprender</span></a>
+</div></div>
 
-<section class="lugar" id="territorio">
-  <div class="wrap">
-    <div class="cabeza"><h2>Donde naces todavía decide mucho</h2>
-      <div class="elige" id="lugar-elige" role="group" aria-label="Elige una medida"><button type="button" aria-pressed="true">Pobreza por departamento</button><button type="button" aria-pressed="false">Informalidad por ciudad</button></div></div>
-    <div class="skyline">
-      <div class="lectura"><label><span id="lugar-et">Busca tu departamento</span><select id="lugar"></select></label><div class="numero" id="lugar-num" aria-hidden="true"></div><p id="lectura" aria-live="polite"></p></div>
+<section id="quienes"><div class="wrap split">
+  <div>
+    <div class="k">Quiénes somos</div>
+    <h2>Avanzar no debería ser un privilegio</h2>
+    <p class="lead">Palmar es una iniciativa colombiana que nació en febrero de 2026 en Bogotá para enfrentar uno de los problemas más grandes del país: la desigualdad socioeconómica.</p>
+    <p class="lead">En Colombia, millones de personas siguen enfrentando barreras para acceder a empleos dignos, oportunidades económicas y financiación. Creemos que un país más justo comienza cuando las oportunidades dejan de ser un privilegio y se convierten en una posibilidad para todos.</p>
+  </div>
+  <div class="photo"><img src="img/quienes-vendedores.jpg" loading="lazy" decoding="async" alt="Vendedores ambulantes en una calle de Colombia"></div>
+</div></section>
+
+<section class="band verdeb" id="hacemos"><div class="wrap">
+  <div class="k">Qué hacemos</div>
+  <h2>Pensar, actuar e incidir</h2>
+  <p class="lead">Así trabajamos para cerrar las brechas de oportunidades:</p>
+  <div class="grid g3">
+    <div class="tile terra"><h3>Pensar</h3><p>Estudiamos las brechas con datos para entender dónde están las barreras y a quiénes afectan más.</p></div>
+    <div class="tile ocre"><h3>Actuar</h3><p>Llevamos formación gratuita y práctica en finanzas personales, empleo y emprendimiento, con herramientas digitales y acompañamiento.</p></div>
+    <div class="tile oliva"><h3>Incidir</h3><p>Abrimos conversaciones con quienes están transformando el sistema financiero y lo público, para que las soluciones lleguen a más personas.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:46px;align-items:start">
+    <div>
+      <div class="k">A quiénes acompañamos</div>
+      <p class="lead">A cualquier persona que no haya tenido acceso a este conocimiento o que necesite apoyo para manejar su dinero, conseguir trabajo o formalizar su negocio. Las brechas afectan especialmente a:</p>
+      <div class="chips"><span class="chip">Mujeres</span><span class="chip">Jóvenes</span><span class="chip">Comunidades rurales</span><span class="chip">Emprendedores</span></div>
+    </div>
+    <div>
+      <div class="k">Cómo lo hacemos</div>
+      <ul class="dots">
+        <li><b>Gratis.</b> Nadie debería pagar por aprender a salir adelante.</li>
+        <li><b>Aprender haciendo.</b> Cada encuentro termina con algo construido y usable.</li>
+        <li><b>Lenguaje claro.</b> Sin tecnicismos, con casos de la vida diaria.</li>
+        <li><b>Entre todos.</b> Nos apoyamos entre pares, con voluntarios y aliados.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="porque"><div class="wrap">
+  <div class="k">Por qué lo hacemos</div>
+  <h2>Las cifras detrás de la desigualdad</h2>
+  <p class="lead">La desigualdad no es solo un concepto: son millones de personas que trabajan sin protección, que no acceden a crédito formal y que no logran salir de la pobreza.</p>
+  <noscript><p class="lead"><b>En 2025, el 28,0 % de las personas en Colombia vivía en pobreza monetaria. El 54,8 % de las personas ocupadas trabaja en la informalidad. El 96,5 % de los adultos tiene un producto de depósito, pero solo el 51,6 % tiene crédito.</b></p></noscript>
+  <div class="charts">
+    <div class="chart anim">
+      <h3>Personas en pobreza monetaria</h3>
+      <div class="donut">
+        <svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="60"/><circle class="fg" cx="75" cy="75" r="60" data-p="28"/></svg>
+        <div><div class="big"><span data-count="14.4">14,4</span> <small>millones</small></div><div class="sub">El 28,0 % de las personas en Colombia vivía en pobreza monetaria en 2025.</div></div>
+      </div>
+      <span class="src">Fuente: DANE, Pobreza monetaria 2025</span>
+    </div>
+    <div class="chart anim">
+      <h3>La pobreza no es igual en todo el país</h3>
+      <div class="bars">
+        <div class="bar"><div class="lab"><span>Chocó</span><span>65,3 %</span></div><div class="track"><div class="fill" data-w="65.3"></div></div></div>
+        <div class="bar o"><div class="lab"><span>Total nacional</span><span>28,0 %</span></div><div class="track"><div class="fill" data-w="28"></div></div></div>
+        <div class="bar v"><div class="lab"><span>Bogotá</span><span>17,8 %</span></div><div class="track"><div class="fill" data-w="17.8"></div></div></div>
+      </div>
+      <span class="src">Fuente: DANE, Pobreza monetaria departamental 2025</span>
+    </div>
+    <div class="chart anim">
+      <h3>Trabajo sin protección social</h3>
+      <div class="big"><span data-count="54.8">54,8</span><small> %</small></div>
+      <div class="sub">de las personas ocupadas en Colombia trabaja en la informalidad.</div>
+      <div class="bars">
+        <div class="bar"><div class="lab"><span>Zonas rurales</span><span>83,1 %</span></div><div class="track"><div class="fill" data-w="83.1"></div></div></div>
+        <div class="bar o"><div class="lab"><span>Total nacional</span><span>54,8 %</span></div><div class="track"><div class="fill" data-w="54.8"></div></div></div>
+        <div class="bar v"><div class="lab"><span>Bogotá</span><span>34,1 %</span></div><div class="track"><div class="fill" data-w="34.1"></div></div></div>
+      </div>
+      <span class="src">Fuente: DANE, GEIH · junio–agosto 2026</span>
+    </div>
+    <div class="chart anim">
+      <h3>Tener cuenta no es tener crédito</h3>
+      <div class="bars" style="margin-top:22px">
+        <div class="bar g"><div class="lab"><span>Adultos con un producto de depósito</span><span>96,5 %</span></div><div class="track"><div class="fill" data-w="96.5"></div></div></div>
+        <div class="bar"><div class="lab"><span>Adultos con crédito formal</span><span>51,6 %</span></div><div class="track"><div class="fill" data-w="51.6"></div></div></div>
+      </div>
+      <div class="sub" style="margin-top:16px">Casi todos tienen una cuenta, pero solo la mitad accede a crédito formal. El resto queda expuesto al gota a gota.</div>
+      <span class="src">Fuente: Banca de las Oportunidades y Superfinanciera, Reporte de Inclusión Financiera 2025</span>
+    </div>
+  </div>
+  <div class="paneles">
+    <div class="panel ancho">
+      <h3>Compara tu territorio</h3>
+      <p class="sub">Donde naces cambia tus oportunidades. Toca una columna o busca tu lugar.</p>
+      <div class="fila">
+        <div class="elige" id="lugar-elige"><button type="button" aria-pressed="true">Pobreza por departamento</button><button type="button" aria-pressed="false">Informalidad por ciudad</button></div>
+        <label><span id="lugar-et">Elige tu departamento</span><select id="lugar"></select></label>
+      </div>
+      <p class="lectura" id="lectura" aria-live="polite"></p>
       <div class="cols" id="cols" aria-hidden="true"></div>
+      <div class="extremos" aria-hidden="true"><span id="ext-a"></span><span id="ext-b"></span></div>
+      <p class="pie">En terracota, por encima del total; en verde, por debajo. <span id="lugar-fuente"></span> Porcentajes.</p>
+      <details id="lugar-tabla"><summary>Ver los datos en tabla</summary></details>
     </div>
-    <p class="fuente"><span id="lugar-fuente"></span></p>
-    <details id="lugar-tabla"><summary>Ver los datos en tabla</summary></details>
-  </div>
-</section>
 
-<section class="tiempo">
-  <div class="wrap dos">
-    <div>
-      <h2>La pobreza baja, pero el campo sigue casi 15 puntos atrás</h2>
-      <p>Porcentaje de personas en pobreza monetaria, 2012 a 2025.</p>
+    <div class="panel ancho">
+      <h3>La pobreza baja, pero el campo sigue atrás</h3>
+      <p class="sub">Porcentaje de personas en pobreza monetaria, 2012 a 2025.</p>
+      <div class="elige" id="linea-elige"><button type="button" aria-pressed="true">Todo el país</button><button type="button" aria-pressed="false">Ciudades</button><button type="button" aria-pressed="false">Campo</button></div>
       <div class="lienzo" id="linea"></div>
-      <p class="fuente">Fuente: DANE, Pobreza monetaria 2025. Ciudades son las cabeceras municipales; campo, los centros poblados y el rural disperso.</p>
+      <p class="pie">Fuente: DANE, Pobreza monetaria 2025. Ciudades son las cabeceras municipales; campo, los centros poblados y el rural disperso.</p>
       <details id="linea-tabla"><summary>Ver los datos en tabla</summary></details>
     </div>
-    <div>
-      <h2>En los negocios pequeños casi todo es informal</h2>
-      <p>Personas ocupadas en la informalidad, según el tamaño de la empresa.</p>
-      <div class="barras" id="barras">
-        <div style="--v:85.1"><i></i><b>85,1 %</b><span>Hasta 10 personas</span></div>
-        <div style="--v:19"><i></i><b>19,0 %</b><span>11 a 50</span></div>
-        <div style="--v:5.4"><i></i><b>5,4 %</b><span>51 a 200</span></div>
-        <div style="--v:2.5"><i></i><b>2,5 %</b><span>Más de 200</span></div>
+
+    <div class="panel ancho">
+      <h3>Entre más pequeño el negocio, más informalidad</h3>
+      <p class="sub">Personas ocupadas en la informalidad según el tamaño de la empresa.</p>
+      <div class="barras">
+        <div class="foco"><div class="n"><span>Hasta 10 personas</span><b>85,1 %</b></div><div class="v"><i data-v="85.1"></i></div></div>
+        <div><div class="n"><span>11 a 50</span><b>19,0 %</b></div><div class="v"><i data-v="19"></i></div></div>
+        <div><div class="n"><span>51 a 200</span><b>5,4 %</b></div><div class="v"><i data-v="5.4"></i></div></div>
+        <div><div class="n"><span>Más de 200</span><b>2,5 %</b></div><div class="v"><i data-v="2.5"></i></div></div>
       </div>
-      <p class="fuente">Fuente: DANE, GEIH, junio a agosto de 2026.</p>
+      <p class="pie">Fuente: DANE, GEIH, junio a agosto de 2026.</p>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="ruta" id="programas">
-  <div class="wrap">
-    <div class="dos cabeza2"><h2>Súbete a Colombia Avanza</h2>
-      <p class="grande">Es nuestro programa gratuito. Son ocho paradas en unas 17 semanas, con encuentros presenciales cada 15 días y sesiones virtuales. De cada una sales con algo hecho y listo para usar.</p></div>
-    <div class="paradas" id="paradas" role="group" aria-label="Módulos de Colombia Avanza"></div>
-    <div class="tablero">
-      <div aria-live="polite" id="ficha"></div>
-      <div class="mover"><button type="button" id="antes">Anterior</button><button type="button" id="sigue">Siguiente parada</button></div>
-    </div>
-    <a class="boton oscuro" href="colombia-avanza.html">Ver el programa completo</a>
-  </div>
-</section>
-
-<section class="apps" id="apps">
-  <div class="app platika">
-    <div class="txt">
-      <h2><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span>Platika</h2>
-      <p class="estado">Próximamente</p>
-      <p class="grande">Lleva tus cuentas, ahorra con metas y formaliza tu negocio, en lenguaje claro. Prueba una meta:</p>
-      <label for="aporte">Guardo cada semana <b id="aporte-v"></b></label>
-      <input type="range" id="aporte" min="5000" max="100000" step="5000" value="20000">
-      <label for="meta">Quiero llegar a <b id="meta-v"></b></label>
-      <input type="range" id="meta" min="100000" max="3000000" step="50000" value="600000">
-      <p class="fuente">Cuenta simple, sin intereses. Pantalla de ejemplo.</p>
-      <a class="boton" href="app.html">Conocer Platika</a>
-    </div><div class="phone"><div class="scr"><div class="ui">
+<section class="band verdeb" id="programas"><div class="wrap">
+  <div class="k">Lo que hacemos en el territorio</div>
+  <h2>Nuestros programas</h2>
+  <div class="progs">
+    <article class="prog">
+      <div class="viz"><svg viewBox="0 0 360 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="360" height="300" fill="#1E4D2B"/>
+<circle cx="330" cy="20" r="90" fill="#2F6B3B"/><circle cx="20" cy="300" r="70" fill="#2F6B3B"/>
+<path class="ruta" d="M40 70 H300 C330 70 330 150 300 150 H60 C30 150 30 230 60 230 H310" fill="none" stroke="#FAF1E4" stroke-opacity=".35" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="15" text-anchor="middle">
+<g><circle cx="60" cy="70" r="18" fill="#BF5B34"/><text x="60" y="75" fill="#fff">1</text></g>
+<g><circle cx="150" cy="70" r="18" fill="#BF5B34"/><text x="150" y="75" fill="#fff">2</text></g>
+<g><circle cx="240" cy="70" r="18" fill="#BF5B34"/><text x="240" y="75" fill="#fff">3</text></g>
+<g><circle cx="270" cy="150" r="18" fill="#E9AB3C"/><text x="270" y="155" fill="#1E4D2B">4</text></g>
+<g><circle cx="180" cy="150" r="18" fill="#E9AB3C"/><text x="180" y="155" fill="#1E4D2B">5</text></g>
+<g><circle cx="90" cy="150" r="18" fill="#E9AB3C"/><text x="90" y="155" fill="#1E4D2B">6</text></g>
+<g><circle cx="130" cy="230" r="18" fill="#FAF1E4"/><text x="130" y="235" fill="#1E4D2B">7</text></g>
+<g><circle cx="230" cy="230" r="18" fill="#FAF1E4"/><text x="230" y="235" fill="#1E4D2B">8</text></g>
+<text x="40" y="38" text-anchor="start" fill="#E9AB3C" font-size="10.5" letter-spacing="1.2">FINANZAS · TRABAJO · EMPRENDIMIENTO</text>
+<text x="300" y="278" text-anchor="end" fill="#FAF1E4" font-size="13" letter-spacing="1" opacity=".85">8 MÓDULOS GRATUITOS</text>
+</g></svg></div>
+      <div class="body"><span class="tag">Programa gratuito</span><h3>Colombia Avanza</h3>
+        <p>Ocho módulos para aprender a manejar tu dinero, conseguir trabajo y formalizar tu negocio, con encuentros presenciales cada 15 días y sesiones virtuales.</p>
+        <a class="go" style="background:var(--cafe)" href="colombia-avanza.html">Conoce Colombia Avanza →</a></div>
+    </article>
+    <article class="prog">
+      <div class="viz" style="background:#2F4251"><span class="pkcirc"></span><div class="phone"><div class="scr"><div class="ui">
   <div class="hd"><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span>Platika</div>
   <div class="card" style="background:#2F4251;color:#F4F1EA"><div class="lbl" style="opacity:.8">Tu plata este mes</div><div class="num">$1.250.000</div>
     <div class="row"><span>Ingresos</span><span style="color:#DDC689">+ $2.100.000</span></div><div class="row"><span>Gastos</span><span>− $850.000</span></div></div>
-  <div class="card"><div class="lbl">Meta de ahorro</div><div class="num" id="tel-meta"></div><div class="row" style="margin-top:2px"><span id="tel-sem"></span></div><div class="pb"><i id="tel-barra" style="background:#C9775F"></i></div></div>
+  <div class="card"><div class="lbl">Meta de ahorro</div><div class="row" style="margin-top:2px"><span>Arreglar el local</span><span>60 %</span></div><div class="pb"><i style="width:60%;background:#C9775F"></i></div></div>
   <div class="card"><div class="lbl">Formaliza tu negocio</div><div class="row" style="margin-top:2px"><span>Paso 2 de 5 · Saca tu RUT</span></div><div class="pb"><i style="width:40%;background:#5D8F86"></i></div></div>
-  <div class="card" style="background:#E6EFEC"><b>Tip:</b> antes de pedir un crédito, compara la tasa efectiva anual.</div>
+  <div class="card" style="background:#E6EFEC"><b>💡 Tip:</b> antes de pedir un crédito, compara la tasa efectiva anual.</div>
   <div class="note">Vista de ejemplo</div>
-</div></div></div>
-  </div>
-  <div class="app mibarrio">
-    <div class="txt">
-      <h2><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span>Mi Barrio</h2>
-      <p class="estado">En construcción</p>
-      <p class="grande">Sigue las obras y los contratos públicos de tu barrio, entérate de los cortes de agua y luz, y participa para que lo público funcione mejor.</p>
-      <a class="boton" href="mi-barrio.html">Conocer Mi Barrio</a>
-    </div><div class="phone"><div class="scr"><div class="ui">
+</div></div></div></div>
+      <div class="body"><span class="tag">Próximamente</span><h3><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="6" width="57" height="57" rx="15" fill="#C9775F"/><rect x="1" y="1" width="57" height="57" rx="15" fill="#243540"/><text x="28" y="36" text-anchor="middle" font-family="Futura,Jost,system-ui,sans-serif" font-weight="900" font-size="25" fill="#F4F1EA" letter-spacing="-.5">PK</text><rect x="17" y="43" width="22" height="4.5" rx="2.2" fill="#DDC689"/><circle cx="45.5" cy="12.5" r="4.2" fill="#C9775F"/></svg></span>Platika</h3>
+        <p>Nuestra app gratuita para llevar tus cuentas, ahorrar con metas y dar el paso a formalizar tu negocio, en lenguaje claro. Inscríbete y recíbela antes que nadie.</p>
+        <a class="go" style="background:#2F4251" href="app.html">Conoce Platika →</a></div>
+    </article>
+    <article class="prog">
+      <div class="viz" style="background:#E3EBD9"><div class="phone"><div class="scr"><div class="ui">
   <div class="hd"><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span>Mi Barrio</div>
   <div class="map"><svg viewBox="0 0 200 92" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="92" fill="#E8EFE3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-5 30h210"/><path d="M-5 68h210"/><path d="M48 -5v102"/><path d="M128 -5v102"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-5 50h210"/><path d="M88 -5v102"/><path d="M168 -5v102"/></g><rect x="56" y="36" width="26" height="10" rx="2" fill="#CFE0C3"/><path d="M128 30h40" stroke="#E9AB3C" stroke-width="6"/><g><circle cx="148" cy="30" r="7" fill="#E9AB3C" stroke="#fff" stroke-width="2"/></g><g><circle cx="48" cy="58" r="7" fill="#BF5B34" stroke="#fff" stroke-width="2"/></g><circle cx="100" cy="50" r="5" fill="#2F6B3B" stroke="#fff" stroke-width="2"/></svg></div>
-  <div class="card"><span class="chipx" style="background:#FBE0D0;color:#B9522F">Agua</span><div class="row" style="margin-top:4px"><span>Corte programado</span></div><div style="opacity:.7;font-weight:600">Mañana · 10:00 a. m. · 24 horas</div></div>
-  <div class="card"><span class="chipx" style="background:#FBEFD3;color:#8A5A0B">Obra</span><div class="row" style="margin-top:4px"><span>Andenes de tu calle</span><span>62 %</span></div><div class="pb"><i style="width:62%;background:#E9AB3C"></i></div><div style="opacity:.6;font-weight:600;margin-top:3px">Avance reportado por la entidad</div></div>
-  <div class="card" style="background:#2F6B3B;color:#FAF1E4;text-align:center;font-weight:800">¿Viste algo? Cuéntalo</div>
+  <div class="card"><span class="chipx" style="background:#FBE0D0;color:#B9522F">💧 Agua</span><div class="row" style="margin-top:4px"><span>Corte programado</span></div><div style="opacity:.7;font-weight:600">Mañana · 10:00 a. m. · 24 horas</div></div>
+  <div class="card"><span class="chipx" style="background:#FBEFD3;color:#8A5A0B">🚧 Obra</span><div class="row" style="margin-top:4px"><span>Andenes de tu calle</span><span>62 %</span></div><div class="pb"><i style="width:62%;background:#E9AB3C"></i></div><div style="opacity:.6;font-weight:600;margin-top:3px">Avance reportado por la entidad</div></div>
+  <div class="card" style="background:#2F6B3B;color:#FAF1E4;text-align:center;font-weight:800">👀 ¿Viste algo? Cuéntalo</div>
   <div class="note">Vista de ejemplo</div>
-</div></div></div>
+</div></div></div></div>
+      <div class="body"><span class="tag">En construcción</span><h3><span class="applogo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F6B3B"/><path d="M32 12c-9.4 0-17 7.3-17 16.4C15 40 32 53 32 53s17-13 17-24.6C49 19.3 41.4 12 32 12z" fill="#FAF1E4"/><path d="M23.5 30.5 32 23l8.5 7.5V39h-6v-6h-5v6h-6z" fill="#2F6B3B"/><circle cx="50" cy="14" r="5" fill="#E9AB3C"/></svg></span>Mi Barrio</h3>
+        <p>Una app de veeduría ciudadana: sigue las obras y los contratos públicos de tu barrio, entérate de los cortes de agua y luz, y participa para que lo público funcione mejor.</p>
+        <a class="go" style="background:var(--verde)" href="mi-barrio.html">Conoce Mi Barrio →</a></div>
+    </article>
   </div>
-</section>
 
-<section class="eventos" id="eventos">
-  <div class="wrap"><h2>Dónde estuvimos</h2></div>
-  <div class="tira">
-    <a href="evento-govtech-summit.html"><img src="img/govtech-galan.jpg" loading="lazy" alt="Público en el GovTech Summit 2026"><div><h3>GovTech Summit 2026</h3><p>Bogotá, 3 y 4 de noviembre. Conversamos con cinco líderes del sistema financiero.</p><span>Ver las entrevistas</span></div></a>
-    <a href="congreso-informalidad.html"><img src="img/congreso-portada.jpg" loading="lazy" alt="Pintura de una tienda de barrio"><div><h3>5.º Congreso Internacional sobre Economía de la Informalidad</h3><p>Universidad de los Andes y Universidad del Rosario, 9 y 10 de diciembre. De ahí nació nuestra serie Economics of Informality.</p><span>Ver la serie</span></div></a>
+  <div class="paneles">
+    <div class="panel ancho" id="recorrido" style="scroll-margin-top:90px">
+      <h3>El recorrido de Colombia Avanza</h3>
+      <p class="sub">Ocho módulos en unas 17 semanas. Toca uno para ver qué resuelve y qué te llevas.</p>
+      <div class="ruta17"><div class="mods" id="mods"></div><div class="ficha" id="ficha" aria-live="polite"></div></div>
+    </div>
+    <div class="panel ancho">
+      <h3>¿En cuánto tiempo llegas a tu meta?</h3>
+      <p class="sub">Así funcionan las metas de ahorro en Platika. Mueve los controles y haz la cuenta.</p>
+      <div class="ahorro">
+        <div>
+          <label for="aporte">Guardo cada semana <b id="aporte-v"></b></label>
+          <input type="range" id="aporte" min="5000" max="100000" step="5000" value="20000">
+          <label for="meta">Mi meta <b id="meta-v"></b></label>
+          <input type="range" id="meta" min="100000" max="3000000" step="50000" value="600000">
+          <p class="res" id="ahorro-res" aria-live="polite"></p>
+        </div>
+        <div class="lienzo" id="ahorro-graf" style="margin-top:0"></div>
+      </div>
+      <p class="pie">Cuenta simple, sin intereses. Es un ejemplo, no una oferta financiera.</p>
+    </div>
   </div>
-</section>
+</div></section>
 
-<section class="suma" id="voluntario">
-  <div class="retrato"><img src="img/voluntario-docente.jpg" loading="lazy" alt="Docente enseñando a dos niñas"></div>
-  <div class="caja"><h2>Tu tiempo también enseña</h2><p class="grande">Acompaña a la comunidad en nuestros encuentros.</p><form data-gform="1FAIpQLSdLKsK6zYAgrPU9FRJcTwmi3v4EbCih6dyeFr9JZV15_uz0lg" data-ok-title="¡Gracias por sumarte!" data-ok-text="Pronto te contactaremos. Cada raíz cuenta.">
+<section class="band terrab" id="eventos"><span class="sil hills" style="left:0;right:0;bottom:0;height:160px;opacity:.18"></span><div class="wrap">
+  <h2>¿Dónde estuvimos?</h2>
+  <p class="lead">Participamos en los espacios donde se discute el futuro del país. Aquí vamos sumando cada uno.</p>
+  <div style="margin-top:30px">
+    <a class="event" href="congreso-informalidad.html" style="margin-bottom:28px">
+      <img src="img/congreso-portada.jpg" loading="lazy" decoding="async" alt="Pintura de una tienda de barrio" style="object-position:center 60%;height:100%;min-height:300px;contain:size">
+      <div class="t">
+        <div class="k">Bogotá · 9 y 10 de diciembre de 2026</div>
+        <h3 style="text-transform:none">5th International Conference on the Economics of Informality</h3>
+        <p>Estuvimos en el 5.º Congreso Internacional sobre Economía de la Informalidad, en la Universidad de los Andes y la Universidad del Rosario. De ahí nació nuestra serie Economics of Informality: cinco episodios que explican sus investigaciones en palabras sencillas.</p>
+        <span class="go">Ver el congreso y la serie →</span>
+      </div>
+    </a>
+    <a class="event" href="evento-govtech-summit.html">
+      <img src="img/govtech-galan.jpg" loading="lazy" decoding="async" alt="Carlos Fernando Galán en el GovTech Summit 2026">
+      <div class="t">
+        <div class="k">Bogotá · 3 y 4 de noviembre de 2026</div>
+        <h3>GovTech Summit 2026</h3>
+        <p>La primera edición del encuentro que sienta al Estado y la tecnología de América Latina en la misma mesa. Conversamos con cinco líderes del sistema financiero.</p>
+        <span class="go">Ver evento y entrevistas →</span>
+      </div>
+    </a>
+  </div>
+</div></section>
+
+<section id="voluntario"><div class="wrap">
+  <div class="formcard terra-b">
+    <div class="side"><img src="img/voluntario-docente.jpg" loading="lazy" decoding="async" alt="Docente enseñando a dos niñas"><div class="t"><span class="label" style="font-size:16px">Súmate</span><h3 style="margin-top:16px">Sé voluntario</h3><p>Acompaña a la comunidad en nuestros encuentros. Tu tiempo también siembra oportunidades.</p></div></div>
+    <form data-gform="1FAIpQLSdLKsK6zYAgrPU9FRJcTwmi3v4EbCih6dyeFr9JZV15_uz0lg" data-ok-title="¡Gracias por sumarte! 🌱" data-ok-text="Pronto te contactaremos. Cada raíz cuenta.">
       <div class="p1"><label>Nombre</label><input type="text" name="entry.2007714474" required></div>
       <div class="p1"><label>Apellido</label><input type="text" name="entry.929878111" required></div>
       <div class="p1"><label>Teléfono</label><input type="tel" name="entry.662423849" required pattern="[0-9 +\(\)\-]{7,20}"></div>
@@ -179,7 +742,7 @@
       <div class="full p1"><label>Profesión u ocupación</label><input type="text" name="entry.1894054873" required></div>
       <div class="full p2" data-required-group="días disponibles"><label>¿Qué días estás disponible?</label><div class="opts"><label><input type="checkbox" name="entry.1514391972" value="Lunes"><span>Lunes</span></label><label><input type="checkbox" name="entry.1514391972" value="Martes"><span>Martes</span></label><label><input type="checkbox" name="entry.1514391972" value="Miércoles"><span>Miércoles</span></label><label><input type="checkbox" name="entry.1514391972" value="Jueves"><span>Jueves</span></label><label><input type="checkbox" name="entry.1514391972" value="Viernes"><span>Viernes</span></label><label><input type="checkbox" name="entry.1514391972" value="Sábado"><span>Sábado</span></label><label><input type="checkbox" name="entry.1514391972" value="Domingo"><span>Domingo</span></label></div></div>
       <div class="full p2" data-required-group="horario"><label>¿En qué horario?</label><div class="opts"><label><input type="checkbox" name="entry.1638613275" value="Mañana (8 a. m. – 12 m.)"><span>Mañana · 8 a. m. – 12 m.</span></label><label><input type="checkbox" name="entry.1638613275" value="Tarde (12 m. – 6 p. m.)"><span>Tarde · 12 m. – 6 p. m.</span></label><label><input type="checkbox" name="entry.1638613275" value="Noche (6 p. m. – 9 p. m.)"><span>Noche · 6 p. m. – 9 p. m.</span></label></div></div>
-      <details class="datos p2"><summary>¿Cómo tratamos tus datos? (Ley 1581 de 2012)</summary>
+      <details class="datos p2"><summary>🔒 ¿Cómo tratamos tus datos? (Ley 1581 de 2012)</summary>
         <p><b>Responsable:</b> Palmar Colombia, Bogotá, Colombia · grove.fundacion@gmail.com</p>
         <p><b>Para qué los usamos:</b> Contactarte sobre el voluntariado, coordinar tu participación y enviarte información de los encuentros. No vendemos ni compartimos tus datos con terceros, y no te pedimos datos sensibles.</p>
         <p><b>Tus derechos:</b></p>
@@ -190,17 +753,16 @@
       <label class="consent full p2"><input type="checkbox" name="entry.2125357519" value="Autorizo a Palmar Colombia a tratar mis datos personales para contactarme sobre el voluntariado." required>Autorizo a Palmar Colombia a tratar mis datos personales según lo anterior.</label>
       <div class="err full"></div>
       <button class="btn" type="submit">Quiero ser voluntario</button>
-    </form></div>
-</section>
-</main>
-
-<footer class="pie"><div class="wrap">
+    </form>
+  </div>
+</div></section>
+<footer class="site"><div class="wrap">
   <img src="img/logo-crema.png" alt="">
-  <p class="cierre">Cada raíz cuenta</p>
-  <p><a href="mailto:grove.fundacion@gmail.com" data-mail="grove.fundacion@gmail.com">grove.fundacion@gmail.com</a><a href="https://www.instagram.com/palmar.colombia/" target="_blank" rel="noopener">Instagram @palmar.colombia</a><span>Bogotá, Colombia</span></p>
-  <p class="fuente">Fotos de referencia de Pexels, salvo las de los eventos. No muestran a participantes de Palmar.</p>
+  <div class="m">Cada raíz cuenta</div>
+  <div class="s">Sembramos oportunidades 🌱</div>
+  <div class="c"><a href="index.html">Palmar Colombia</a> · Bogotá, Colombia · <a href="mailto:grove.fundacion@gmail.com" data-mail="grove.fundacion@gmail.com">grove.fundacion@gmail.com</a> · <a href="https://www.instagram.com/palmar.colombia/" target="_blank" rel="noopener">Instagram @palmar.colombia</a></div>
 </div></footer>
-<script src="portada.js"></script>
+<script src="graficas.js"></script>
 <script src="palmar.js"></script>
 <script>
 // Envía los formularios de la página a Google Forms (las respuestas llegan a la hoja y al correo).
@@ -265,6 +827,44 @@ document.querySelectorAll('form[data-gform]').forEach(function (form) {
                     : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to);
     if (!mobile) { a.target = '_blank'; a.rel = 'noopener'; }
   });
+})();
+
+// Entrevistas: muestran "Próximamente" hasta su fecha de publicación.
+(function () {
+  var now = new Date();
+  document.querySelectorAll('.person[data-date]').forEach(function (p) {
+    var d = new Date(p.getAttribute('data-date') + 'T19:00:00-05:00');
+    if (now >= d) {
+      p.classList.remove('soon');
+      p.querySelector('.st').textContent = 'Ver entrevista →';
+      var a = document.createElement('a');
+      a.className = p.className; a.href = p.getAttribute('data-href'); a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = p.innerHTML; p.replaceWith(a);
+    }
+  });
+})();
+
+// Animaciones al aparecer: barras, donas, contadores y diagramas.
+(function () {
+  function run(el) {
+    el.querySelectorAll('.fill[data-w]').forEach(function (f) { f.style.width = f.getAttribute('data-w') + '%'; });
+    el.querySelectorAll('.fg[data-p]').forEach(function (c) {
+      var len = 2 * Math.PI * 60; c.style.strokeDasharray = len;
+      c.style.strokeDashoffset = len * (1 - parseFloat(c.getAttribute('data-p')) / 100);
+    });
+    el.querySelectorAll('[data-count]').forEach(function (n) {
+      var end = parseFloat(n.getAttribute('data-count')), dec = (n.getAttribute('data-count').split('.')[1] || '').length, t0 = null;
+      function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400); n.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dec).replace('.', ','); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+    el.classList.add('on');
+  }
+  var els = document.querySelectorAll('.anim');
+  document.querySelectorAll('.anim [data-count]').forEach(function (n) { n.textContent = '0'; });
+  document.querySelectorAll('.fg[data-p]').forEach(function (c) { var len = 2 * Math.PI * 60; c.style.strokeDasharray = len; c.style.strokeDashoffset = len; });
+  if (!('IntersectionObserver' in window)) { els.forEach(run); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }); }, { threshold: .25 });
+  els.forEach(function (e) { io.observe(e); });
 })();
 
 </script>
