@@ -87,12 +87,11 @@ h1{font-size:clamp(62px,8.6vw,136px);line-height:.82;letter-spacing:-.02em}
 
 /* territorio */
 .lugar{background:var(--verde);color:#fff;padding:clamp(56px,6vw,90px) 0 36px}
-.cabeza{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between}
-.cabeza h2{max-width:9.5em}
+.cabeza h2{max-width:8.6em;margin-bottom:26px}
 .lugar .elige button[aria-pressed=true]{background:var(--amarillo);border-color:var(--amarillo);color:var(--noche)}
 .lugar .elige button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.15)}
 .skyline{position:relative;margin-top:36px}
-.lectura{position:absolute;right:0;top:0;width:44%;z-index:3}
+.lectura{position:absolute;right:0;bottom:calc(100% - 140px);width:42%;z-index:3}
 .lectura .numero{font-size:clamp(110px,14vw,210px);color:var(--amarillo);margin:26px 0 38px}
 .lectura .numero small{font-size:.4em;letter-spacing:0}
 .lectura p{font-size:20px;font-weight:600;line-height:1.35;max-width:23em}
@@ -105,6 +104,7 @@ h1{font-size:clamp(62px,8.6vw,136px);line-height:.82;letter-spacing:-.02em}
 .cols .c.sel i{background:var(--amarillo)}
 .cols .prom{position:absolute;left:0;right:0;border-top:2px dashed #fff;pointer-events:none;z-index:2;transition:bottom .6s}
 .cols .prom b{position:absolute;right:0;bottom:6px;font-size:17px;background:var(--verde);padding:0 0 0 8px}
+@media (min-width:861px){.cabeza{width:54%}}
 @media (max-width:860px){
   .lectura{position:static;width:auto}.lectura p{min-height:4.1em}
   .cols{height:300px;margin-top:20px;gap:2px}.cols .c span{display:none}
