@@ -1,0 +1,142 @@
+/* Formas de Palmar: hojas, soles y anillos con la paleta de la página. */
+:root{--giro:0deg}
+.f{position:absolute;pointer-events:none;z-index:0;background:center/contain no-repeat}
+.f.gira{rotate:var(--giro)}
+section{overflow:clip}
+
+/* portada: el árbol creciendo queda igual; las formas van alrededor */
+.copa{position:relative;width:min(440px,78vw);margin:0 auto}
+.copa .tree-anim{width:100%;z-index:1}
+.copa .c-sol{width:54%;aspect-ratio:1;right:-13%;bottom:-9%;background:#BF5B34;border-radius:50%}
+.copa .c-h1{width:40%;aspect-ratio:1;right:-9%;top:-9%;background:#2F6B3B;border-radius:0 100% 0 100%}
+.copa .c-h2{width:32%;aspect-ratio:1;left:-10%;bottom:-6%;background:#6E8B3D;border-radius:0 100% 0 100%}
+.copa .c-h3{width:22%;aspect-ratio:1;left:-9%;top:2%;background:#E9AB3C;border-radius:100% 0 100% 0}
+
+section#porque,section#programas{border-top:0}
+.hero2 .label{text-wrap:balance}
+.hero2 .wrap>*{min-width:0}
+@media (max-width:860px){.hero2 .heroapp{font-size:14px;padding:14px 18px;white-space:nowrap}}
+
+/* quiénes somos: la foto completa, con formas detrás */
+.photo{overflow:visible;border:0;box-shadow:none;position:relative}
+.photo img{position:relative;z-index:1;height:auto;border:8px solid #FBF4EA;border-radius:8px 90px 8px 90px;box-shadow:0 18px 36px rgba(30,77,43,.22)}
+.photo .sol{width:58%;aspect-ratio:1;right:-13%;top:-34%;background:#E9AB3C;border-radius:50%}
+.photo .hoja{width:34%;aspect-ratio:1;right:-7%;bottom:-20%;background:#2F6B3B;border-radius:0 100% 0 100%}
+
+/* pensar, actuar, incidir */
+.tile{position:relative;overflow:hidden;min-height:330px;padding:28px 28px 34px;display:flex;flex-direction:column;justify-content:flex-end;transition:translate .25s}
+.tile:hover{translate:0 -6px}
+.tile>*{position:relative;z-index:1}.tile::before{content:"";position:absolute;z-index:0;width:250px;height:250px;right:-62px;top:-70px;opacity:.24;background:center/contain no-repeat;rotate:var(--giro)}
+.tile .ic{position:absolute;left:28px;top:28px;margin:0}
+.tile h3{font-size:34px}.tile p{font-size:16px;opacity:1}
+.tile.terra{border-radius:8px 90px 8px 8px}.tile.ocre{border-radius:90px 90px 8px 8px}.tile.oliva,.tile.verde{border-radius:90px 8px 8px 8px}.tile.oliva{background-color:#557030}
+.tile.ocre .ic,.tile.oliva .ic,.tile.verde .ic{left:34px;top:40px}
+.tile.terra::before{background-image:url("img/formas/anillos.svg")}.tile.ocre::before{background-image:url("img/formas/sol.svg");opacity:.4}.tile.oliva::before,.tile.verde::before{background-image:url("img/formas/flor-blanca.svg")}
+
+#hacemos.verdeb::before{top:70px;right:-190px}
+
+/* cifras: cada tarjeta con su forma */
+#porque .charts .chart:nth-child(n){position:relative;overflow:hidden;border-radius:8px 70px 8px 70px;padding:34px 34px 44px;min-height:330px}
+.chart>*{position:relative;z-index:1}.chart>.src{position:absolute}
+.chart .big{font-size:76px;letter-spacing:-2px}.chart .big small{letter-spacing:0}.donut .big small{display:block;line-height:1;margin:6px 0 10px}.donut .big>span{display:block;line-height:.95}.chart .bar .lab{font-size:16px}.chart .bar .lab span:last-child{font-weight:900;font-size:22px;white-space:nowrap}.chart .bar .lab{align-items:baseline;gap:10px}.chart .bar .track{height:20px}
+#porque .charts .chart:nth-child(even){border-radius:70px 8px 70px 8px}
+#porque .charts .chart:nth-child(4n+1){background:#1E4D2B;color:#FAF1E4}#porque .charts .chart:nth-child(4n+1){background:#1E4D2B;color:#FAF1E4}
+#porque .charts .chart:nth-child(1) h3{color:#FAF1E4}#porque .charts .chart:nth-child(1) .big{color:#F3BE5C}
+#porque .charts .chart:nth-child(1) .donut .bg{stroke:rgba(250,241,228,.2)}#porque .charts .chart:nth-child(1) .donut .fg{stroke:#E9AB3C}
+#porque .charts .chart:nth-child(4){background:#A84B28;color:#FFF6EA}#porque .charts .chart:nth-child(4) h3{color:#FFF6EA}
+#porque .charts .chart:nth-child(4) .track{background:rgba(255,246,234,.25)}
+#porque .charts .chart:nth-child(4) .bar.g .fill{background:#F3BE5C}#porque .charts .chart:nth-child(4) .bar:not(.g) .fill{background:#FFF6EA}
+.chart .f{position:absolute;z-index:0;width:210px;height:210px;right:-70px;bottom:-76px;opacity:.13}
+.chart:nth-child(1) .f{background-image:url("img/formas/flor-blanca.svg")}.chart:nth-child(4) .f{background-image:url("img/formas/anillos.svg")}
+#porque .src{right:auto;left:34px;bottom:16px;max-width:calc(100% - 100px)}
+
+/* programas */
+.prog{border-radius:8px 70px 8px 8px}.prog:nth-child(2){border-radius:70px 70px 8px 8px}.prog:nth-child(3){border-radius:70px 8px 8px 8px}
+
+/* dónde estuvimos */
+.event{border-radius:8px 90px 8px 90px}.event+.event{border-radius:90px 8px 90px 8px}
+#eventos .aro{width:460px;height:460px;left:-190px;bottom:-150px;background-image:url("img/formas/anillos.svg");opacity:.14}
+
+/* voluntarios */
+.formcard{border-radius:8px 90px 8px 90px}
+#voluntario .flor{width:300px;height:300px;right:-110px;top:-70px;background-image:url("img/formas/flor.svg")}
+
+@media (max-width:860px){
+  .donut{gap:16px}.donut svg{width:112px;height:112px;flex-basis:112px}.donut .big{font-size:58px}
+  .tile{min-height:300px}
+  .photo{margin:60px 0 50px}
+  #porque .charts .chart:nth-child(n){padding:28px 24px 26px;min-height:0;border-radius:8px 54px 8px 54px}.chart .big{font-size:64px}
+  #porque .charts .chart>.src{position:relative;left:0;bottom:0;max-width:none;text-align:left}
+  .event,.event+.event,.formcard{border-radius:8px 54px 8px 54px}
+  #voluntario .flor{width:170px;height:170px;right:-60px;top:-50px}
+}
+@media (prefers-reduced-motion:reduce){.f.gira,.tile::before{rotate:none}.tile{transition:none}}
+
+/* ---------- páginas de adentro ---------- */
+.split>*,.grid>*,.charts>*{min-width:0}
+.hero3{padding:64px 0 76px}
+.hero3 .pic{position:relative;isolation:isolate;overflow:visible;border:0;border-radius:0;box-shadow:none}
+.hero3 .pic img{border:8px solid #FBF4EA;border-radius:8px 90px 8px 90px;box-shadow:0 18px 36px rgba(30,77,43,.22)}
+.hero3 .pic::before,.hero3 .pic::after{content:"";position:absolute;z-index:-1;aspect-ratio:1}
+.hero3 .pic::before{width:40%;left:-7%;bottom:-9%;background:#E9AB3C;border-radius:0 100% 0 100%}
+.hero3 .pic::after{width:34%;right:-9%;top:-11%;background:#2F6B3B;border-radius:0 100% 0 100%}
+.hero3::after{content:"";position:absolute;z-index:0;width:420px;height:420px;left:-290px;bottom:-290px;background:url("img/formas/flor.svg") center/contain no-repeat;rotate:var(--giro)}
+.hero3 .phonewrap::before{content:"";position:absolute;width:560px;height:560px;left:50%;top:50%;margin:-280px 0 0 -280px;background:url("img/formas/sol-ocre.svg") center/contain no-repeat;rotate:var(--giro)}
+.g4 .tile{min-height:300px}.g4 .tile h3{font-size:25px}.g3 .tile h3{font-size:clamp(25px,2.5vw,34px)}
+.gal figure{border-radius:8px 90px 8px 8px}
+h2{text-wrap:balance}
+a.tile{display:flex}a.tile .more{align-self:flex-start}
+.person .n{line-height:1.2}
+.formcard .side.plain{overflow:hidden}
+.formcard .side.plain .deco{width:340px;height:340px;right:-120px;bottom:-120px;border-radius:0;background:url("img/formas/flor.svg") center/contain no-repeat;rotate:var(--giro)}
+
+/* cifras de las páginas de adentro */
+.hero3~section .chart{display:flex;flex-direction:column;justify-content:center;border-radius:8px 54px 8px 54px;padding:26px 24px}
+.hero3~section .chart:nth-child(even){border-radius:54px 8px 54px 8px}
+.hero3~section .chart:nth-child(4n+1){background:#1E4D2B;color:#FAF1E4}.hero3~section .chart:nth-child(4n+1) .big{color:#F3BE5C}
+.hero3~section .chart:nth-child(4n){background:#A84B28;color:#FFF6EA}.hero3~section .chart:nth-child(4n) .big{color:#FFF6EA}
+.hero3~section .chart .big{font-size:clamp(42px,4.3vw,56px)}
+
+/* módulos */
+.mod{position:relative;overflow:hidden;border-radius:8px 70px 8px 8px!important;box-shadow:0 10px 24px rgba(30,77,43,.14)!important;padding:26px!important}
+.mod .num{font-size:64px!important;line-height:1;opacity:1!important;color:#F3BE5C}
+.mod.oliva{background:#557030}
+.mod::after{content:"";position:absolute;width:190px;height:190px;right:-60px;top:-60px;background:url("img/formas/anillos.svg") center/contain no-repeat;opacity:.2}
+.mod.oliva::after{background-image:url("img/formas/sol.svg")}.mod.verde::after{background-image:url("img/formas/flor-blanca.svg")}
+.mod>*{position:relative;z-index:1}
+
+/* recorrido, semanas y tiempos: se leen igual en celular y en computador */
+.diagram{border-radius:8px 70px 8px 70px;padding:34px}
+.filas{margin-top:20px;display:grid;gap:12px;list-style:none}
+.filas li{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:center;font-weight:700}
+.filas .via{position:relative;height:34px;border-radius:99px;background:#F6E2CF}
+.filas .via i{position:absolute;top:0;bottom:0;left:min(var(--x),100% - 48px);width:var(--w);min-width:48px;border-radius:99px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;white-space:nowrap;color:#FFF6EA;background:var(--c)}
+.diagram.anim .via i{scale:0 1;transform-origin:left;transition:scale .9s calc(var(--n)*90ms) cubic-bezier(.2,.8,.2,1)}.diagram.on .via i{scale:1 1}
+.filas.corta li{grid-template-columns:150px 1fr}
+.clave{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-weight:700;font-size:15px}
+.clave span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:0 100% 0 100%;margin-right:8px;background:var(--c);vertical-align:-2px}
+.semanas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;list-style:none}
+.semanas li{padding:30px 26px;border-radius:8px 54px 8px 54px;color:#FFF6EA;background:var(--c);font-weight:600;font-size:17px}
+.semanas b{display:block;font-weight:900;font-size:28px;text-transform:uppercase;line-height:1.1;margin-bottom:6px}
+.semanas li:nth-child(2){color:#1E4D2B}
+
+@media (max-width:860px){
+  .hero3{padding:36px 0 52px}
+  .hero3::after{display:none}
+  .hero3::before{width:260px;height:260px;top:-120px;right:-120px}
+  .hero3 .pic{margin:14px 0!important}.hero3 .pic img{border-width:6px;border-radius:8px 54px 8px 54px}
+  .hero3 .phonewrap::before{width:400px;height:400px;margin:-200px 0 0 -200px}
+  .hero3 .phonewrap>.applogo{display:none}
+  .g4 .tile{min-height:240px}
+  .hero3~section .chart{padding:20px 18px;border-radius:8px 40px 8px 40px}.hero3~section .chart:nth-child(even){border-radius:40px 8px 40px 8px}
+  .hero3~section .chart .big{font-size:40px}
+  .diagram{padding:26px 20px;border-radius:8px 54px 8px 54px}
+  .filas li,.filas.corta li{grid-template-columns:1fr;gap:5px}.filas .via{height:30px}
+  .semanas{grid-template-columns:1fr}.semanas li{padding:22px}
+  .gal figure{border-radius:8px 54px 8px 8px}
+  .formcard .side.plain .deco{width:210px;height:210px;right:-80px;bottom:-80px}
+  .event .go,.person .st{font-size:13px;letter-spacing:0;white-space:nowrap;padding-left:10px;padding-right:10px}
+  .person .st{font-size:11.5px;padding-left:8px;padding-right:8px}
+}
+@media (prefers-reduced-motion:reduce){.hero3::after,.phonewrap::before,.formcard .deco{rotate:none!important}.diagram.anim .via i{scale:none;transition:none}}
+@media (max-width:340px){h2{font-size:26px}.hero2 .heroapp{font-size:12.5px;padding:13px 12px}}

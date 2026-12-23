@@ -519,6 +519,7 @@ section > .wrap{position:relative;z-index:1}
 .sil.people{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20200%22%3E%3Cg%20fill%3D%22%231E4D2B%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2260%22%20r%3D%2226%22/%3E%3Cpath%20d%3D%22M40%20200c0-60%2018-100%2040-100s40%2040%2040%20100z%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2245%22%20r%3D%2230%22/%3E%3Cpath%20d%3D%22M152%20200c0-70%2022-115%2048-115s48%2045%2048%20115z%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%2265%22%20r%3D%2224%22/%3E%3Cpath%20d%3D%22M284%20200c0-55%2016-92%2036-92s36%2037%2036%2092z%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22110%22%20r%3D%2216%22/%3E%3Cpath%20d%3D%22M118%20200c0-38%2010-60%2022-60s22%2022%2022%2060z%22/%3E%3C/g%3E%3C/svg%3E");opacity:.08}
 .sil.hills{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%236E8B3D%22%20d%3D%22M0%20200V120C80%2070%20160%2060%20240%20100S420%20160%20600%2080V200Z%22/%3E%3Cpath%20fill%3D%22%232F6B3B%22%20d%3D%22M0%20200V160C120%20120%20220%20130%20320%20150S500%20170%20600%20140V200Z%22/%3E%3C/svg%3E");background-size:100% 100%;opacity:.13}
 </style>
+<link rel="stylesheet" href="formas.css">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -535,10 +536,9 @@ section > .wrap{position:relative;z-index:1}
       <p class="lead" style="margin-top:16px">Estuvimos en el congreso que reunió a investigadores y responsables de política pública para entender la informalidad. De ahí nació nuestra serie <b>Economics of Informality</b>.</p>
       <a class="btn" href="#serie" style="display:inline-block;margin-top:22px;text-decoration:none">Ver la serie →</a>
     </div>
-    <figure class="pic paint" style="margin:0"><img src="img/congreso-portada.jpg" alt="Pintura de una tienda de barrio con dos personas frente a una pared de ladrillo"></figure>
+    <figure class="pic paint" style="margin:0"><img src="img/bogota-centro.jpg" alt="Una calle del centro de Bogotá" style="aspect-ratio:4/5"></figure>
   </div>
 </section>
-
 <section id="congreso"><span class="sil leaf" style="width:220px;height:220px;right:1%;top:10px"></span><div class="wrap split">
   <div>
     <div class="k">El congreso</div>
@@ -759,6 +759,8 @@ document.querySelectorAll('.car[data-ep]').forEach(function(c){
   if(new Date()<new Date(c.dataset.date)){c.classList.add('locked');return;}
   var h='';for(var k=1;k<=total;k++)h+='<img src="img/serie/ep'+ep+'-'+k+'.jpg" alt="Episodio '+ep+', '+c.dataset.name+', lámina '+k+' de '+total+'" loading="lazy">';
   t.innerHTML=h;var n=total;
+  // Ya salió: la etiqueta pasa de «Sale el» a «Salió el».
+  c.parentNode.querySelectorAll('.meta span').forEach(function(m){m.textContent=m.textContent.replace('Sale el','Salió el');});
   for(var i=0;i<n;i++){var e=document.createElement('i');d.appendChild(e);}
   function cur(){return Math.round(t.scrollLeft/t.clientWidth);}
   function upd(){var k=cur();[].forEach.call(d.children,function(e,j){e.classList.toggle('on',j===k);});}
@@ -768,5 +770,6 @@ document.querySelectorAll('.car[data-ep]').forEach(function(c){
   t.addEventListener('scroll',function(){window.requestAnimationFrame(upd);});upd();
 });
 </script>
+<script src="formas.js"></script>
 </body>
 </html>
